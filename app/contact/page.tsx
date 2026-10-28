@@ -38,10 +38,10 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Let's build something"
+        eyebrow="Let's connect"
+        title="Get in Touch"
         highlight="great together"
-        description="Tell us about your project — get a fixed quote, timeline and prototype plan within 24 hours."
+        description="Ready to start your next project? We'd love to hear from you. Get in touch and let's discuss how we can help your business grow"
         crumb="Contact"
       />
 

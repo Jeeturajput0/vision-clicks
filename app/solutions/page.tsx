@@ -14,10 +14,11 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Solutions"
-        title="Future-ready solutions"
-        highlight="that scale"
-        description="From MVP to enterprise platform — scalable builds for startups, SMEs and large organisations."
+        eyebrow="Our Solutions"
+        title="
+Client Solutions, Digital Marketing,"
+        highlight=" Mobile Apps & More"
+        description="From custom software and website development to SEO, SMO, graphic design, and digital marketing—we deliver end-to-end solutions that drive growth and efficiency."
         crumb="Solutions"
       />
       <WhatWeDo />
