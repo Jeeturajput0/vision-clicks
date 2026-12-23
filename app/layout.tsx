@@ -50,8 +50,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-      <html lang="en" className={`${inter.variable} ${display.variable} ${accent.variable} h-full scroll-smooth`}>
-      <body className="flex min-h-full flex-col bg-[#F3F7FC] font-sans text-slate-900 antialiased">
+      <html
+        lang="en"
+        suppressHydrationWarning
+        className={`${inter.variable} ${display.variable} ${accent.variable} h-full scroll-smooth`}
+      >
+      <body className="flex min-h-full flex-col bg-[#f5f8ff] font-sans text-[#101828] antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

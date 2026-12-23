@@ -23,10 +23,10 @@ export default function ContactForm() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 placeholder:font-normal placeholder:text-slate-400 transition outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-200";
+    "w-full rounded-xl border border-[#DCE8FF] bg-[#DCE8FF]/50 px-4 py-3 text-sm font-medium text-[#101828] placeholder:font-normal placeholder:text-[#94A3B8] transition outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20";
 
   return (
-    <div className="relative overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white p-7 shadow-[0_24px_60px_-28px_rgb(16_52_108/0.35)] sm:p-9">
+    <div className="relative overflow-hidden rounded-[1.75rem] border border-[#DCE8FF] bg-white p-7 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.8)] sm:p-9">
       <AnimatePresence mode="wait">
         {sent ? (
           <motion.div
@@ -36,12 +36,12 @@ export default function ContactForm() {
             className="flex min-h-[26rem] flex-col items-center justify-center text-center"
           >
             <span className="grid h-16 w-16 place-items-center rounded-full bg-volt-400">
-              <CheckCircle2 className="h-8 w-8 text-[#10346c]" />
+              <CheckCircle2 className="h-8 w-8 text-white" />
             </span>
-            <h3 className="font-display mt-5 text-2xl font-bold text-slate-900">
+            <h3 className="font-display mt-5 text-2xl font-bold text-[#101828]">
               Opening your email app…
             </h3>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#64748B]">
               Just press <strong>send</strong> in your email app — your enquiry
               to <strong>info@thevisionclicks.com</strong> is already written.
               We reply within 24 hours.
@@ -49,7 +49,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="mt-6 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+              className="mt-6 rounded-xl border border-[#DCE8FF] px-5 py-2.5 text-sm font-bold text-[#475467] transition hover:bg-[#DCE8FF]/50"
             >
               Send another enquiry
             </button>
@@ -62,16 +62,16 @@ export default function ContactForm() {
             exit={{ opacity: 0, scale: 0.98 }}
             onSubmit={handleSubmit}
           >
-            <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-brand-800 uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#2563EB] uppercase">
               Free quote in 24 hours
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#101828] sm:text-3xl">
               Tell us about your <span className="font-accent font-normal text-gradient">project</span>
             </h2>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="cf-name" className="mb-1.5 block text-[13px] font-bold text-slate-700">
+                <label htmlFor="cf-name" className="mb-1.5 block text-[13px] font-bold text-[#475467]">
                   Your name *
                 </label>
                 <input
@@ -85,7 +85,7 @@ export default function ContactForm() {
                 />
               </div>
               <div>
-                <label htmlFor="cf-contact" className="mb-1.5 block text-[13px] font-bold text-slate-700">
+                <label htmlFor="cf-contact" className="mb-1.5 block text-[13px] font-bold text-[#475467]">
                   Email or phone *
                 </label>
                 <input
@@ -101,7 +101,7 @@ export default function ContactForm() {
             </div>
 
             <div className="mt-4">
-              <label htmlFor="cf-service" className="mb-1.5 block text-[13px] font-bold text-slate-700">
+              <label htmlFor="cf-service" className="mb-1.5 block text-[13px] font-bold text-[#475467]">
                 Service needed *
               </label>
               <select
@@ -120,7 +120,7 @@ export default function ContactForm() {
             </div>
 
             <div className="mt-4">
-              <label htmlFor="cf-msg" className="mb-1.5 block text-[13px] font-bold text-slate-700">
+              <label htmlFor="cf-msg" className="mb-1.5 block text-[13px] font-bold text-[#475467]">
                 Project details *
               </label>
               <textarea
@@ -136,13 +136,13 @@ export default function ContactForm() {
 
             <button
               type="submit"
-              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#10346c] px-6 py-4 text-sm font-bold text-white transition hover:bg-brand-700"
+              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#101828]"
             >
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
               Send enquiry — get free quote
-              <ArrowUpRight className="h-4 w-4 text-volt-300" />
+              <ArrowUpRight className="h-4 w-4 text-white" />
             </button>
-            <p className="mt-3 text-center text-xs text-slate-400">
+            <p className="mt-3 text-center text-xs text-[#94A3B8]">
               No spam, no sharing your details. NDA available on request.
             </p>
           </motion.form>

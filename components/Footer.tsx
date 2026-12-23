@@ -45,38 +45,38 @@ const companyLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-// Ink footer with volt accents + giant wordmark
+// Light footer with lime accents + giant wordmark
 export default function Footer() {
   return (
-    <footer className="noise relative overflow-hidden bg-[#05070f] text-slate-300">
+    <footer className="noise relative overflow-hidden border-t border-[#DCE8FF] bg-white text-[#64748B]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 left-1/2 h-64 w-[50rem] -translate-x-1/2 rounded-full bg-volt-400/10 blur-[110px]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-volt-400/60 to-transparent" />
+        <div className="absolute -top-32 left-1/2 h-64 w-[50rem] -translate-x-1/2 rounded-full bg-[#DCE8FF] blur-[110px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2563EB] to-transparent" />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         {/* Top CTA row */}
-        <div className="flex flex-col gap-6 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-[1.75rem] border border-[#DCE8FF] bg-[#F5F8FF] p-6 backdrop-blur sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-volt-300 uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-[#2563EB] uppercase">
               Let&apos;s work together
             </p>
-            <p className="font-display mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Have an idea? <span className="font-accent font-normal text-gradient-light">Let&apos;s talk.</span>
+            <p className="font-display mt-2 text-2xl font-bold tracking-tight text-[#101828] sm:text-3xl">
+              Have an idea? <span className="font-accent font-normal text-gradient">Let&apos;s talk.</span>
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#05070f] transition hover:bg-volt-300"
+              className="group inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#101828] hover:text-white"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
               href="tel:+91707946603"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE8FF] bg-white px-6 py-3 text-sm font-bold text-[#101828] transition hover:bg-[#DCE8FF]/60"
             >
-              <Phone className="h-4 w-4 text-volt-300" /> +91 707946603
+              <Phone className="h-4 w-4 text-[#2563EB]" /> +91 707946603
             </a>
           </div>
         </div>
@@ -84,19 +84,19 @@ export default function Footer() {
         <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link
-  href="/"
-  aria-label="Vision Clicks home"
-  className="inline-flex shrink-0 items-center rounded-xl  px-3 py-1.5"
->
-  <Image
-    src="/vision-clicks-logo.png"
-    alt="Vision Clicks"
-    width={180}
-    height={52}
-    className="h-10 w-auto object-contain sm:h-11"
-  />
-</Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/50">
+              href="/"
+              aria-label="Vision Clicks home"
+              className="inline-flex shrink-0 items-center rounded-xl px-3 py-1.5"
+            >
+              <Image
+                src="/vision-clicks-logo.png"
+                alt="Vision Clicks"
+                width={180}
+                height={52}
+                className="h-auto w-[138px] object-contain sm:w-[152px]"
+              />
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#64748B]">
               A senior product &amp; engineering studio crafting software that
               drives growth — from MVP to enterprise scale, since 2014.
             </p>
@@ -112,7 +112,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Vision Clicks on ${s.label}`}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-white/70 transition hover:border-transparent hover:bg-volt-400 hover:text-[#05070f]"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-[#DCE8FF] bg-white text-[#64748B] transition hover:border-transparent hover:bg-[#2563EB] hover:text-white"
                 >
                   <s.icon className="h-4 w-4" />
                 </a>
@@ -121,11 +121,11 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Services">
-            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase">Services</h3>
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#94A3B8] uppercase">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {serviceLinks.map((s) => (
                 <li key={s}>
-                  <Link href="/services" className="text-white/60 transition hover:text-volt-300">
+                  <Link href="/services" className="text-[#64748B] transition hover:text-[#2563EB]">
                     {s}
                   </Link>
                 </li>
@@ -134,11 +134,11 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Company">
-            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase">Company</h3>
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#94A3B8] uppercase">Company</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {companyLinks.map((c) => (
                 <li key={c.label}>
-                  <Link href={c.href} className="text-white/60 transition hover:text-volt-300">
+                  <Link href={c.href} className="text-[#64748B] transition hover:text-[#2563EB]">
                     {c.label}
                   </Link>
                 </li>
@@ -147,27 +147,27 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-white/40 uppercase">Contact info</h3>
-            <address className="mt-4 space-y-3 text-sm leading-relaxed text-white/60 not-italic">
+            <h3 className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#94A3B8] uppercase">Contact info</h3>
+            <address className="mt-4 space-y-3 text-sm leading-relaxed text-[#64748B] not-italic">
               <p className="flex gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-volt-300" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
                 Shop No. 6, 2nd Floor, Sanjay Place, Agra, Uttar Pradesh, India-282002
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-volt-300" />
-                <a href="tel:+91707946603" className="hover:text-white">
+                <Phone className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                <a href="tel:+91707946603" className="hover:text-[#101828]">
                   +91 707946603
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-volt-300" />
-                <a href="mailto:info@thevisionclicks.com" className="hover:text-white">
+                <Mail className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                <a href="mailto:info@thevisionclicks.com" className="hover:text-[#101828]">
                   info@thevisionclicks.com
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-volt-300" />
-                <a href="mailto:thevisionclicks@gmail.com" className="hover:text-white">
+                <Mail className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                <a href="mailto:thevisionclicks@gmail.com" className="hover:text-[#101828]">
                   thevisionclicks@gmail.com
                 </a>
               </p>
@@ -182,10 +182,10 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-[13px] text-white/35 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#DCE8FF] py-6 text-[13px] text-[#94A3B8] sm:flex-row">
           <p>© 2014–2026 The Vision Clicks. All rights reserved.</p>
           <p className="flex items-center gap-1.5 font-mono tracking-wider uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-volt-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
             Designed &amp; engineered in India
           </p>
         </div>
@@ -193,4 +193,3 @@ export default function Footer() {
     </footer>
   );
 }
-  

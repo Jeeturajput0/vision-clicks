@@ -57,8 +57,8 @@ export default function Navbar() {
           className={cn(
             "glass mt-3 flex items-center justify-between gap-3 rounded-2xl border py-2.5 pr-2.5 pl-4 transition-all duration-300 sm:pl-5",
             scrolled
-              ? "border-slate-900/10 shadow-[0_18px_44px_-20px_rgb(16_52_108/0.3)]"
-              : "border-slate-900/10 shadow-[0_14px_36px_-22px_rgb(16_52_108/0.25)]"
+              ? "border-[#DCE8FF] shadow-[0_18px_44px_-20px_rgb(0_0_0/0.8)]"
+              : "border-[#DCE8FF] shadow-[0_14px_36px_-22px_rgb(0_0_0/0.7)]"
           )}
         >
         <Link
@@ -71,7 +71,7 @@ export default function Navbar() {
     alt="Vision Clicks"
     width={180}
     height={52}
-    className="h-10 w-auto object-contain sm:h-11"
+    className="h-auto w-[138px] object-contain sm:w-[152px]"
     priority
   />
 </Link>
@@ -86,8 +86,8 @@ export default function Navbar() {
                     className={cn(
                       "rounded-full px-4 py-2 text-[13.5px] font-semibold transition",
                       active
-                        ? "bg-[#10346c] text-white shadow-sm"
-                        : "text-slate-600 hover:bg-slate-900/[0.06] hover:text-[#10346c]"
+                        ? "bg-[#2563EB] text-white shadow-sm"
+                        : "text-[#64748B] hover:bg-[#DCE8FF]/50 hover:text-[#101828]"
                     )}
                   >
                     {l.label}
@@ -100,13 +100,13 @@ export default function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/services"
-              className="rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-slate-600 transition hover:text-[#10346c]"
+              className="rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-[#64748B] transition hover:text-[#101828]"
             >
               Our work
             </Link>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 rounded-xl bg-[#10346c] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_12px_28px_-12px_rgb(16_52_108/0.5)] transition hover:bg-volt-400 hover:text-[#10346c]"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_12px_28px_-12px_rgb(198_241_53/0.4)] transition hover:bg-[#101828]"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -119,7 +119,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-slate-900/10 bg-white text-slate-800 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#DCE8FF] bg-[#DCE8FF]/50 text-[#101828] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="glass mt-2 overflow-hidden rounded-2xl border border-slate-900/10 shadow-xl lg:hidden"
+              className="glass mt-2 overflow-hidden rounded-2xl border border-[#DCE8FF] shadow-2xl lg:hidden"
             >
               <ul className="p-3">
                 {links.map((l, i) => {
@@ -153,8 +153,8 @@ export default function Navbar() {
                         className={cn(
                           "flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold transition",
                           active
-                            ? "bg-[#10346c] text-white"
-                            : "text-slate-700 hover:bg-slate-900/[0.05]"
+                            ? "bg-[#2563EB] text-white"
+                            : "text-[#475467] hover:bg-[#DCE8FF]/60"
                         )}
                       >
                         {l.label}
@@ -167,7 +167,7 @@ export default function Navbar() {
                   <Link
                     href="/contact"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#10346c] px-4 py-3 text-sm font-bold text-white"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-bold text-white"
                   >
                     Start a project <ArrowUpRight className="h-4 w-4" />
                   </Link>

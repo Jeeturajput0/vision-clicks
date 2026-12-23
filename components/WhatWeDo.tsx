@@ -24,7 +24,7 @@ const points = [
 export default function WhatWeDo() {
   return (
     <section id="solutions" className="relative scroll-mt-28 py-2 sm:py-1">
-      <div className="mx-auto max-w-7xl rounded-[2.5rem] border border-slate-200/60 bg-white px-4 py-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl rounded-[2.5rem] border border-[#DCE8FF] bg-white px-4 py-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <SectionHeading  title="What" highlight="we do" />
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
@@ -43,17 +43,17 @@ export default function WhatWeDo() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: i * 0.08 }}
-                    className="flex gap-4 rounded-2xl border border-slate-100 bg-[#f7f8fc] p-5"
+                    className="flex gap-4 rounded-2xl border border-[#DCE8FF] bg-white p-5"
                   >
-                    <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#10346c] text-sm font-bold text-white">
+                    <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#2563EB] text-sm font-bold text-white">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
-                      <span className="flex items-center gap-2 text-[15px] font-bold text-slate-900">
-                        <CheckCircle2 className="h-4 w-4 text-brand-500" />
+                      <span className="flex items-center gap-2 text-[15px] font-bold text-[#101828]">
+                        <CheckCircle2 className="h-4 w-4 text-[#2563EB]" />
                         {p.t}
                       </span>
-                      <span className="mt-1 block text-sm leading-relaxed text-slate-600">{p.d}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-[#64748B]">{p.d}</span>
                     </span>
                   </motion.li>
                 ))}
@@ -76,13 +76,13 @@ export default function WhatWeDo() {
                   loading="lazy"
                   className="h-[320px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[460px]"
                 />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0b254d]/80 via-transparent to-transparent" />
-                <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-xl">
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between rounded-2xl border border-white/25 bg-white/15 px-5 py-4 backdrop-blur-xl">
                   <div>
                     <p className="text-sm font-extrabold text-white">Web • Mobile • Enterprise • Cloud</p>
                     <p className="font-mono text-[11px] tracking-wider text-volt-300 uppercase">Sprint-based delivery</p>
                   </div>
-                  <span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#10346c]">
+                  <span className="rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-bold text-white">
                     Agile
                   </span>
                 </div>

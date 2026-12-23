@@ -47,24 +47,24 @@ export default function FAQ() {
           highlight="Answered."
           description="Everything clients usually ask before starting. Something else on your mind?"
         />
-        <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-white shadow-[0_14px_36px_-24px_rgb(16_52_108/0.3)]">
+        <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-[#DCE8FF] bg-white shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className={cn(i > 0 && "border-t border-slate-100")}>
+              <div key={f.q} className={cn(i > 0 && "border-t border-[#DCE8FF]")}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-slate-50 sm:px-8"
+                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-[#F5F8FF] sm:px-8"
                 >
-                  <span className="font-display text-[15px] font-bold text-slate-900 sm:text-base">
+                  <span className="font-display text-[15px] font-bold text-[#101828] sm:text-base">
                     {f.q}
                   </span>
                   <span
                     className={cn(
                       "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300",
-                      isOpen ? "rotate-45 bg-[#10346c] text-volt-300" : "bg-slate-100 text-slate-600"
+                      isOpen ? "rotate-45 bg-[#2563EB] text-white" : "bg-[#DCE8FF]/60 text-[#64748B]"
                     )}
                   >
                     <Plus className="h-4 w-4" />
@@ -79,7 +79,7 @@ export default function FAQ() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="px-6 pb-6 text-sm leading-relaxed text-slate-600 sm:px-8 sm:text-[15px]">
+                      <p className="px-6 pb-6 text-sm leading-relaxed text-[#64748B] sm:px-8 sm:text-[15px]">
                         {f.a}
                       </p>
                     </motion.div>
@@ -89,9 +89,9 @@ export default function FAQ() {
             );
           })}
         </div>
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-[#64748B]">
           Still curious?{" "}
-          <Link href="/contact" className="inline-flex items-center gap-1 font-bold text-brand-800 hover:text-[#10346c]">
+          <Link href="/contact" className="inline-flex items-center gap-1 font-bold text-[#2563EB] hover:text-[#101828]">
             <MessageCircle className="h-4 w-4" /> Ask us anything
           </Link>
         </p>

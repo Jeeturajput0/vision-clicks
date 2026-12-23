@@ -29,26 +29,26 @@ export default function AboutPage() {
       <section aria-label="Our mission and vision" className="relative py-4 sm:py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-slate-900/10 bg-white p-5 shadow-[0_14px_36px_-24px_rgb(16_52_108/0.3)]">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#10346c] text-volt-300">
+            <div className="rounded-3xl border border-[#DCE8FF] bg-white p-5 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#2563EB] text-white">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="font-display mt-4 text-xl font-bold text-[#10346c]">
+              <h2 className="font-display mt-4 text-xl font-bold text-[#101828]">
                 Our Mission
               </h2>
-              <p className="mt-2 leading-relaxed text-slate-600">
+              <p className="mt-2 leading-relaxed text-[#64748B]">
                 To empower businesses with innovative technology solutions that
                 drive growth, efficiency, and success in the digital age.
               </p>
             </div>
-            <div className="rounded-3xl border border-slate-900/10 bg-white p-5 shadow-[0_14px_36px_-24px_rgb(16_52_108/0.3)]">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#10346c] text-volt-300">
+            <div className="rounded-3xl border border-[#DCE8FF] bg-white p-5 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#2563EB] text-white">
                 <Eye className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="font-display mt-4 text-xl font-bold text-[#10346c]">
+              <h2 className="font-display mt-4 text-xl font-bold text-[#101828]">
                 Our Vision
               </h2>
-              <p className="mt-2 leading-relaxed text-slate-600">
+              <p className="mt-2 leading-relaxed text-[#64748B]">
                 To be the leading technology partner for businesses worldwide,
                 known for our innovation, reliability, and commitment to client
                 success.

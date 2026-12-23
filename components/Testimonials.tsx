@@ -1,10 +1,5 @@
-"use client";
-
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Building2, Quote, Star } from "lucide-react";
+import { Building2, Quote, Star } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { cn } from "@/lib/utils";
 
 type Review = {
   id: number;
@@ -15,7 +10,6 @@ type Review = {
   initials: string;
 };
 
-// Local data — project data files untouched
 const reviews: Review[] = [
   {
     id: 1,
@@ -64,247 +58,123 @@ const reviews: Review[] = [
   },
 ];
 
-const AUTOPLAY_DELAY = 5000;
-
-// Fan presets by offset: far-left, left, center, right, far-right
-const ROTATE = [-5, -2, 0, 2, 5];
-const SCALE = [0.85, 0.92, 1, 0.92, 0.85];
-const LIFT = [26, 12, 0, 12, 26];
-const FADE = [0.55, 0.82, 1, 0.82, 0.55];
-
-const spring = { type: "spring" as const, stiffness: 260, damping: 28 };
-
 function Stars({ rating }: { rating: number }) {
   return (
     <span className="flex items-center gap-1" aria-label={`${rating} star rating`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={cn(
-            "h-3.5 w-3.5",
+          className={
             i < Math.round(rating)
-              ? "fill-gold-500 text-gold-500"
-              : "fill-slate-200 text-slate-200"
-          )}
+              ? "h-3.5 w-3.5 fill-[#2563EB] text-[#5B8DEF]"
+              : "h-3.5 w-3.5 fill-neutral-200 text-neutral-200"
+          }
           aria-hidden="true"
         />
       ))}
-      <span className="ml-1 text-xs font-extrabold text-[#10346c]">
+      <span className="ml-1 text-xs font-extrabold text-[#101828]">
         {rating.toFixed(1)}
       </span>
     </span>
   );
 }
 
-function ReviewCardBody({ review, center }: { review: Review; center?: boolean }) {
+function ReviewCard({ review }: { review: Review }) {
   return (
-    <article
-      className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-3xl border bg-gradient-to-br from-white to-brand-50 transition-shadow duration-300",
-        center
-          ? "border-[#10346c]/20 shadow-[0_28px_56px_-24px_rgb(16_52_108/0.45)]"
-          : "border-slate-900/10 shadow-[0_14px_36px_-24px_rgb(16_52_108/0.3)]",
-        "hover:shadow-[0_36px_70px_-24px_rgb(35_116_185/0.5)]"
-      )}
-    >
-      {/* Bottom accent line */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1 origin-left bg-gradient-to-r from-[#10346c] via-brand-600 to-volt-400"
-      />
+    <article className="flex w-[300px] shrink-0 flex-col rounded-3xl border border-[#DCE8FF] bg-white p-6 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#2563EB] sm:w-[360px]">
+      <div className="flex items-center justify-between gap-3">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2563EB]">
+          <Quote className="h-4 w-4 text-white" aria-hidden="true" />
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8FF] bg-[#F5F8FF] px-3 py-1 text-[11px] font-bold text-[#344054]">
+          <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+          {review.company}
+        </span>
+      </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        {/* Quote badge + company pill */}
-        <div className="flex items-center justify-between gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#10346c]">
-            <Quote className="h-5 w-5 text-volt-300" aria-hidden="true" />
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3 py-1 text-[11px] font-bold text-[#10346c] shadow-sm">
-            <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+      <div className="mt-4">
+        <Stars rating={review.rating} />
+      </div>
+
+      <p className="mt-3 line-clamp-3 flex-1 text-[15px] leading-relaxed text-[#64748B]">
+        “{review.quote}”
+      </p>
+
+      <div className="mt-5 flex items-center gap-2.5 border-t border-[#DCE8FF] pt-4">
+        <span
+          aria-hidden="true"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#101828] text-[12px] font-black text-[#93B4FF]"
+        >
+          {review.initials}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-extrabold text-[#101828]">
+            {review.reviewer}
+          </p>
+          <p className="truncate text-xs font-medium text-[#64748B]">
             {review.company}
-          </span>
-        </div>
-
-        <div className="mt-4">
-          <Stars rating={review.rating} />
-        </div>
-
-        <blockquote className="font-accent mt-3 flex-1 text-[17px] leading-relaxed text-[#10346c]">
-          “{review.quote}”
-        </blockquote>
-
-        {/* Reviewer row + circular action */}
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#10346c] text-[13px] font-black text-volt-300"
-            >
-              {review.initials}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-extrabold text-[#10346c]">
-                {review.reviewer}
-              </p>
-              <p className="truncate text-xs font-medium text-slate-500">
-                {review.company}
-              </p>
-            </div>
-          </div>
-          <span
-            aria-hidden="true"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#10346c] text-white transition-all duration-300 group-hover:bg-brand-600"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </span>
+          </p>
         </div>
       </div>
     </article>
   );
 }
 
-// Premium overlapping reviews — center-focused fan carousel
-export default function Testimonials() {
-  const [active, setActive] = useState(3);
-  const [paused, setPaused] = useState(false);
-  const count = reviews.length;
+function MarqueeRow({
+  items,
+  direction = "left",
+  duration = 55,
+}: {
+  items: Review[];
+  direction?: "left" | "right";
+  duration?: number;
+}) {
+  // Repeat enough cards that one copy is wider than the viewport.
+  // Two identical copies + translate(-50%) = seamless infinite loop.
+  const group = [...items, ...items];
 
-  const go = useCallback(
-    (dir: 1 | -1) => setActive((p) => (p + dir + count) % count),
-    [count]
+  return (
+    <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <div
+        className={`flex w-max [will-change:transform] hover:[animation-play-state:paused] ${
+          direction === "left" ? "animate-marquee" : "animate-marquee-reverse"
+        }`}
+        style={{ animationDuration: `${duration}s` }}
+      >
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex shrink-0 gap-5 pr-5"
+          >
+            {group.map((review, i) => (
+              <ReviewCard key={`${copy}-${review.id}-${i}`} review={review} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
+}
 
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => {
-      setActive((p) => (p + 1) % count);
-    }, AUTOPLAY_DELAY);
-    return () => clearInterval(id);
-  }, [paused, count]);
-
-  // Offsets in [-2..2] for the 5 visible cards (desktop fan)
-  const visible = reviews
-    .map((review, i) => {
-      let diff = (i - active) % count;
-      if (diff > count / 2) diff -= count;
-      if (diff < -count / 2) diff += count;
-      return { review, diff };
-    })
-    .filter((c) => Math.abs(c.diff) <= 2)
-    .sort((a, b) => a.diff - b.diff);
-
-  const current = reviews[active];
-
+export default function Testimonials() {
   return (
     <section
       aria-label="Client reviews"
-      className="relative overflow-hidden py-16 sm:py-10"
+      className="relative overflow-hidden py-16 sm:py-20"
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Reviews"
           title="Stories our clients"
           highlight="love to tell"
           description="Real experiences from businesses we've designed and built for."
         />
+      </div>
 
-        {/* Desktop fan — 5 overlapping cards */}
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.12}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -70) go(1);
-            else if (info.offset.x > 70) go(-1);
-          }}
-          onHoverStart={() => setPaused(true)}
-          onHoverEnd={() => setPaused(false)}
-          className="mt-14 hidden cursor-grab items-stretch justify-center active:cursor-grabbing md:flex"
-        >
-          {visible.map(({ review, diff }, pos) => {
-            const slot = diff + 2;
-            return (
-              <motion.div
-                key={review.id}
-                initial={false}
-                animate={{
-                  rotate: ROTATE[slot],
-                  scale: SCALE[slot],
-                  y: LIFT[slot],
-                  opacity: FADE[slot],
-                }}
-                transition={spring}
-                whileHover={{ y: LIFT[slot] - 12, scale: SCALE[slot] + 0.03 }}
-                style={{ zIndex: 30 - Math.abs(diff) * 10 }}
-                className={cn(
-                  "w-60 shrink-0 lg:w-64",
-                  pos > 0 && "-ml-16 lg:-ml-20"
-                )}
-              >
-                <ReviewCardBody review={review} center={diff === 0} />
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Mobile — one focused card with swipe */}
-        <div className="mt-10 md:hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, x: 90, rotate: 3 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              exit={{ opacity: 0, x: -90, rotate: -3 }}
-              transition={spring}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.18}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -60) go(1);
-                else if (info.offset.x > 60) go(-1);
-              }}
-              className="mx-auto max-w-sm"
-            >
-              <ReviewCardBody review={current} center />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Controls */}
-        <div className="mt-12 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            aria-label="Previous review"
-            className="grid h-11 w-11 place-items-center rounded-full border border-slate-900/10 bg-white text-[#10346c] shadow-sm transition hover:bg-[#10346c] hover:text-white"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="flex items-center gap-2">
-            {reviews.map((r, i) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => setActive(i)}
-                aria-label={`Go to review ${i + 1}`}
-                className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  i === active
-                    ? "w-7 bg-[#10346c]"
-                    : "w-2 bg-[#10346c]/20 hover:bg-[#10346c]/50"
-                )}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            aria-label="Next review"
-            className="grid h-11 w-11 place-items-center rounded-full bg-[#10346c] text-white shadow-lg transition hover:bg-brand-700"
-          >
-            <ArrowRight className="h-5 w-5" />
-          </button>
-        </div>
+      <div className="relative mt-12 space-y-5 sm:mt-14">
+        <MarqueeRow items={reviews} direction="right" duration={60} />
+        <MarqueeRow items={[...reviews].reverse()} direction="left" duration={52} />
       </div>
     </section>
   );

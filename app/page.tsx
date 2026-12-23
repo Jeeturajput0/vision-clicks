@@ -7,6 +7,7 @@ import WhyChoose from "@/components/WhyChoose";
 import Testimonials from "@/components/Testimonials";
 import Technologies from "@/components/Technologies";
 import TrustedTeams from "@/components/TrustedTeams";
+import CTA from "@/components/CTA";
 const logos = [
   "TechCorp",
   "Innovate Labs",
@@ -30,7 +31,8 @@ export default function Home() {
       <Technologies />
       <Testimonials />
       {/* <FAQ /> */}
-      {/* <CTA /> */}
+      <CTA/>
+      
     </>
   );
 }
