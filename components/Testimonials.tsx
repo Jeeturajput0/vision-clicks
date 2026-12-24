@@ -81,7 +81,7 @@ function Stars({ rating }: { rating: number }) {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex w-[300px] shrink-0 flex-col rounded-3xl border border-[#DCE8FF] bg-white p-6 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#2563EB] sm:w-[360px]">
+    <article className="flex h-[210px] w-[300px] shrink-0 flex-col rounded-3xl border border-[#DCE8FF] bg-white p-5 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#2563EB] sm:w-[380px]">
       <div className="flex items-center justify-between gap-3">
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2563EB]">
           <Quote className="h-4 w-4 text-white" aria-hidden="true" />
@@ -92,15 +92,15 @@ function ReviewCard({ review }: { review: Review }) {
         </span>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-2">
         <Stars rating={review.rating} />
       </div>
 
-      <p className="mt-3 line-clamp-3 flex-1 text-[15px] leading-relaxed text-[#64748B]">
+      <p className="mt-2 line-clamp-3 flex-1 text-[15px] leading-relaxed text-[#64748B]">
         “{review.quote}”
       </p>
 
-      <div className="mt-5 flex items-center gap-2.5 border-t border-[#DCE8FF] pt-4">
+      <div className="mt-1 flex items-center gap-2.5 ">
         <span
           aria-hidden="true"
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#101828] text-[12px] font-black text-[#93B4FF]"
@@ -161,7 +161,7 @@ export default function Testimonials() {
   return (
     <section
       aria-label="Client reviews"
-      className="relative overflow-hidden py-16 sm:py-20"
+      className="relative overflow-hidden py-16 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -172,7 +172,7 @@ export default function Testimonials() {
         />
       </div>
 
-      <div className="relative mt-12 space-y-5 sm:mt-14">
+      <div className="relative mt-12 space-y-5 sm:mt-5">
         <MarqueeRow items={reviews} direction="right" duration={60} />
         <MarqueeRow items={[...reviews].reverse()} direction="left" duration={52} />
       </div>

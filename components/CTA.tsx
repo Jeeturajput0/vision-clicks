@@ -66,7 +66,7 @@ export default function CTA({
                 Your next chapter starts here
               </motion.p>
 
-              <h2 className="font-display mt-6 max-w-2xl text-4xl font-bold leading-[1.03] tracking-[-0.02em] text-[#101828] sm:text-5xl lg:text-[3.6rem]">
+              <h2 className="font-display mt-3 max-w-2xl text-2xl font-bold leading-[1.03] tracking-[-0.02em] text-[#101828] sm:text-5xl lg:text-[3.6rem]">
                 {headingTop}
                 {(headingPrefix || headingHighlight) && (
                   <>

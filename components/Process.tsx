@@ -66,9 +66,7 @@ export default function Process() {
                   {s.time}
                 </span>
               </div>
-              <div className="relative mt-4 grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white shadow-lg">
-                <s.icon className="h-6 w-6" aria-hidden="true" />
-              </div>
+             
               <h3 className="font-display mt-5 text-lg font-bold text-[#101828]">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{s.text}</p>
             </motion.div>

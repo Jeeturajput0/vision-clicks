@@ -82,11 +82,12 @@ export default function About() {
             <div aria-hidden="true" className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-[#2563EB]/15 via-[#2563EB]/5 to-transparent blur-2xl" />
             <div className="group relative overflow-hidden rounded-[2rem] border border-[#DCE8FF] shadow-[0_28px_60px_-24px_rgb(0_0_0/0.8)]">
               <Image
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70"
                 alt="Vision Clicks team collaborating around a laptop"
                 width={900}
                 height={640}
                 loading="lazy"
+                unoptimized
                 className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[420px]"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />

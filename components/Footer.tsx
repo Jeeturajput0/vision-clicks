@@ -55,7 +55,7 @@ export default function Footer() {
       </div>
       <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         {/* Top CTA row */}
-        <div className="flex flex-col gap-6 rounded-[1.75rem] border border-[#DCE8FF] bg-[#F5F8FF] p-6 backdrop-blur sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        {/* <div className="flex flex-col gap-6 rounded-[1.75rem] border border-[#DCE8FF] bg-[#F5F8FF] p-6 backdrop-blur sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-[#2563EB] uppercase">
               Let&apos;s work together
@@ -79,7 +79,7 @@ export default function Footer() {
               <Phone className="h-4 w-4 text-[#2563EB]" /> +91 707946603
             </a>
           </div>
-        </div>
+        </div> */}
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
