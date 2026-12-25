@@ -53,9 +53,13 @@ export default function RootLayout({
       <html
         lang="en"
         suppressHydrationWarning
+        data-scroll-behavior="smooth"
         className={`${inter.variable} ${display.variable} ${accent.variable} h-full scroll-smooth`}
       >
-      <body className="flex min-h-full flex-col bg-[#f5f8ff] font-sans text-[#101828] antialiased">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col bg-[#f5f8ff] font-sans text-[#101828] antialiased"
+      >
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

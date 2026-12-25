@@ -5,6 +5,7 @@ import Stats from "@/components/Stats";
 import Values from "@/components/Values";
 import CTA from "@/components/CTA";
 import { Target, Eye } from "lucide-react";
+import StackingBlogCards from "@/components/StackingBlogCards";
 
 export const metadata: Metadata = {
   title: "About Us | Vision Clicks",
@@ -57,6 +58,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <StackingBlogCards />
       <Values />
       <CTA />
     </>

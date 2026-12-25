@@ -1,5 +1,4 @@
 import { Building2, Quote, Star } from "lucide-react";
-import SectionHeading from "./SectionHeading";
 
 type Review = {
   id: number;
@@ -163,14 +162,7 @@ export default function Testimonials() {
       aria-label="Client reviews"
       className="relative overflow-hidden py-16 sm:py-10"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Reviews"
-          title="Stories our clients"
-          highlight="love to tell"
-          description="Real experiences from businesses we've designed and built for."
-        />
-      </div>
+    
 
       <div className="relative mt-12 space-y-5 sm:mt-5">
         <MarqueeRow items={reviews} direction="right" duration={60} />

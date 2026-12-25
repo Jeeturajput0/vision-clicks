@@ -39,7 +39,7 @@ export default function Home() {
       <TrustedTeams logos={logos} />
       {/* <Work /> */}
       <About />
-      <Services limit={5} showViewAll />
+      <Services limit={8} showViewAll />
       <Process />
       <WhyChoose />
       <RotatingBrandRing/>

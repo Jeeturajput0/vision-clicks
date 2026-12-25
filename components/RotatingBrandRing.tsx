@@ -36,7 +36,7 @@ export default function RotatingBrandRing() {
         <div className={styles.scene}>
           <div className={styles.ring}>
             {/* Elliptical ring outline */}
-            <div className={styles.ringOutline} />
+            {/* <div className={styles.ringOutline} /> */}
 
             {/* Rotating brand track */}
             <div className={styles.orbit}>
@@ -66,7 +66,10 @@ export default function RotatingBrandRing() {
         </div>
 
         <p className={styles.footer}>
-          BUILT ON TRUST · POWERED BY INNOVATION
+          <span>VISION CLICKS</span>
+          <span className={styles.footerTagline}>
+            BUILT ON TRUST · POWERED BY INNOVATION
+          </span>
         </p>
       </div>
     </section>
