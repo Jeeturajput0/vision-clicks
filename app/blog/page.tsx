@@ -36,9 +36,12 @@ export default async function BlogPage() {
         highlight="updates"
         description="Practical guides, product thinking and stories from the Vision Clicks team."
         crumb="Blog"
+        compact
+        trail={false}
+        techIllustration
       />
 
-      <section className="bg-white py-10 sm:py-16">
+      <section className="bg-white py-10 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {blogs.length === 0 ? (
             <div className="rounded-[28px] border border-dashed border-[#BCDFE4] bg-[#F4F9F9] px-6 py-16 text-center">

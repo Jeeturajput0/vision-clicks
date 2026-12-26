@@ -58,7 +58,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <StackingBlogCards />
+      {/* <StackingBlogCards /> */}
       <Values />
       <CTA />
     </>

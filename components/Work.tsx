@@ -44,7 +44,7 @@ const projects = [
 // Selected work — asymmetric editorial grid, the agency signature section
 export default function Work() {
   return (
-    <section aria-label="Selected work" className="py-16 sm:py-24">
+    <section aria-label="Selected work" className="py-16 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
