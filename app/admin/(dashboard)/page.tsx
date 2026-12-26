@@ -1,7 +1,7 @@
-import { redirect } from "next/navigation";
+import AdminOverview from "@/components/admin/AdminOverview";
 
 export const instant = false;
 
 export default function AdminIndexPage() {
-  redirect("/admin/services");
+  return <AdminOverview />;
 }

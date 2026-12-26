@@ -41,14 +41,13 @@ export default function Process() {
     <section aria-label="Our process" className="relative py-16 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Process"
           title="From idea to launch in"
           highlight="four steps"
           description="A battle-tested process refined over 250+ launches. Transparent at every stage."
         />
-        <div className="relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {/* connecting line */}
-          <div aria-hidden="true" className="absolute top-16 right-8 left-8 hidden h-px bg-gradient-to-r from-transparent via-[#256CC5]/40 to-transparent lg:block" />
+          <div aria-hidden="true" className="absolute top-16 right-8 left-8 hidden h-px bg-gradient-to-r from-transparent via-[#008C95]/40 to-transparent lg:block" />
           {steps.map((s, i) => (
             <motion.div
               key={s.no}
@@ -56,18 +55,18 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative rounded-3xl border border-[#D7EEF2] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#256CC5]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
+              className="group relative rounded-3xl border border-[#D7EEF2] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#008C95]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-4xl font-bold text-[#101828]/20 transition-colors group-hover:text-[#256CC5]">
+                <span className="font-display text-4xl font-bold text-[#10243A]/20 transition-colors group-hover:text-[#008C95]">
                   {s.no}
                 </span>
-                <span className="rounded-full bg-[#256CC5] px-3 py-1 font-mono text-[11px] font-bold text-white">
+                <span className="rounded-full bg-[#008C95] px-3 py-1 font-mono text-[11px] font-bold text-white">
                   {s.time}
                 </span>
               </div>
              
-              <h3 className="font-display mt-5 text-lg font-bold text-[#101828]">{s.title}</h3>
+              <h3 className="font-display mt-5 text-lg font-bold text-[#10243A]">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{s.text}</p>
             </motion.div>
           ))}

@@ -75,12 +75,12 @@ export default function ServicesExplorer({
   };
 
   return (
-    <section ref={sectionRef} className="bg-white py-10 sm:py-14">
+    <section ref={sectionRef} className="bg-white pt-4 pb-10 sm:pt-6 sm:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
+        <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#008C95] uppercase">
           All services
         </p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#101828] sm:text-4xl">
+        <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
           Choose a service to explore
         </h2>
 
@@ -98,15 +98,15 @@ export default function ServicesExplorer({
                   aria-pressed={active}
                   className={`group flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-all ${
                     active
-                      ? "border-l-4 border-[#89C5CE] border-y-[#D7EEF2] border-r-[#D7EEF2] bg-[#F4F9F9] shadow-sm"
-                      : "border-[#D7EEF2] bg-white hover:border-[#89C5CE] hover:bg-[#F4F9F9]"
+                      ? "border-l-4 border-[#80D6D0] border-y-[#D7EEF2] border-r-[#D7EEF2] bg-[#F4F9F9] shadow-sm"
+                      : "border-[#D7EEF2] bg-white hover:border-[#80D6D0] hover:bg-[#F4F9F9]"
                   }`}
                 >
                   <span
                     className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors ${
                       active
-                        ? "bg-gradient-to-br from-[#14879D] to-[#256CC5] text-white"
-                        : "bg-[#EDF7F8] text-[#64748B] group-hover:text-[#256CC5]"
+                        ? "bg-gradient-to-br from-[#006B73] to-[#008C95] text-white"
+                        : "bg-[#EDF7F8] text-[#64748B] group-hover:text-[#008C95]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -114,7 +114,7 @@ export default function ServicesExplorer({
                   <span className="min-w-0">
                     <span
                       className={`block text-[14px] font-extrabold leading-snug ${
-                        active ? "text-[#256CC5]" : "text-[#344054]"
+                        active ? "text-[#008C95]" : "text-[#344054]"
                       }`}
                     >
                       {category}
@@ -148,10 +148,10 @@ export default function ServicesExplorer({
                   className="scroll-mt-28"
                 >
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#EDF7F8] text-[#256CC5]">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#EDF7F8] text-[#008C95]">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <h3 className="font-display text-xl font-bold text-[#101828] sm:text-2xl">
+                    <h3 className="font-display text-xl font-bold text-[#10243A] sm:text-2xl">
                       {category}
                     </h3>
                   </div>
@@ -160,23 +160,23 @@ export default function ServicesExplorer({
                     {categoryServices.map((service) => (
                       <article
                         key={service.slug}
-                        className="group flex min-h-[230px] flex-col rounded-[20px] border border-[#E0EEEE] bg-white p-5 shadow-[0_16px_40px_-28px_rgba(16,24,40,.25)] transition-all duration-300 hover:-translate-y-1 hover:border-[#89C5CE] hover:shadow-[0_22px_50px_-28px_rgba(14,111,103,.35)]"
+                        className="group flex min-h-[230px] flex-col rounded-[20px] border border-[#E0EEEE] bg-white p-5 shadow-[0_16px_40px_-28px_rgba(16,24,40,.25)] transition-all duration-300 hover:-translate-y-1 hover:border-[#80D6D0] hover:shadow-[0_22px_50px_-28px_rgba(14,111,103,.35)]"
                       >
-                        <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-[#14879D] to-[#256CC5] text-white shadow-[0_12px_24px_-12px_rgba(37,108,197,.55)]">
+                        <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-[#006B73] to-[#008C95] text-white shadow-[0_12px_24px_-12px_rgba(37,108,197,.55)]">
                           <Icon className="h-5 w-5" />
                         </span>
                         <h4 className="mt-5 text-[17px] font-extrabold leading-snug text-[#344054]">
                           {service.title}
                         </h4>
                         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-[#64748B]">
-                          {service.description}
+                          {service.description.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()}
                         </p>
                         <Link
                           href={`/services/${service.slug}`}
-                          className="mt-auto flex items-center justify-between pt-5 text-sm font-extrabold text-[#256CC5]"
+                          className="mt-auto flex items-center justify-between pt-5 text-sm font-extrabold text-[#008C95]"
                         >
                           Know More
-                          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#EDF7F8] transition group-hover:bg-[#256CC5] group-hover:text-white">
+                          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#EDF7F8] transition group-hover:bg-[#008C95] group-hover:text-white">
                             <ArrowUpRight className="h-4 w-4" />
                           </span>
                         </Link>

@@ -52,9 +52,9 @@ export default function About() {
 
     {/* Section Label */}
     <div className="flex items-center gap-3 font-mono text-[10px] font-bold tracking-[0.2em] text-[#64748B] uppercase">
-      <span className="h-2 w-2 rounded-full bg-[#256CC5]" />
+      <span className="h-2 w-2 rounded-full bg-[#008C95]" />
       A little about us
-      <span className="ml-1 h-px w-12 bg-[#256CC5]/45" />
+      <span className="ml-1 h-px w-12 bg-[#008C95]/45" />
       <span>Est. 2014</span>
     </div>
 
@@ -69,13 +69,13 @@ export default function About() {
           duration: 0.7,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="font-display max-w-2xl text-3xl leading-[1] font-black tracking-[-0.05em] text-[#101828] sm:text-4xl lg:text-6xl"
+        className="font-display max-w-2xl text-3xl leading-[1] font-black tracking-[-0.05em] text-[#10243A] sm:text-4xl lg:text-6xl"
       >
         <span className="block">Good ideas</span>
 
         <span className="block">
           deserve{" "}
-          <span className="font-accent font-normal text-[#256CC5] italic">
+          <span className="font-accent font-normal text-[#008C95] italic">
             great engineering.
           </span>
         </span>
@@ -86,7 +86,7 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.6, delay: 0.12 }}
-        className="pb-1 text-sm leading-relaxed text-[#475467] sm:text-base"
+        className="pb-1 text-sm leading-relaxed text-[#64748B] sm:text-base"
       >
         We started in Agra with a simple belief: technology should
         make ambitious work possible. Today, we bring strategy,
@@ -108,11 +108,11 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.55 }}
-          className="grid grid-cols-2 border-y border-[#101828]/12 py-3"
+          className="grid grid-cols-2 border-y border-[#10243A]/12 py-3"
         >
 
           <div className="pr-4">
-            <p className="font-display text-3xl font-black tracking-[-0.06em] text-[#101828] sm:text-4xl">
+            <p className="font-display text-3xl font-black tracking-[-0.06em] text-[#10243A] sm:text-4xl">
               2014
             </p>
 
@@ -121,10 +121,10 @@ export default function About() {
             </p>
           </div>
 
-          <div className="border-l border-[#101828]/12 pl-5">
-            <p className="flex items-center gap-2 font-display text-xl font-black tracking-[-0.04em] text-[#101828] sm:text-2xl">
+          <div className="border-l border-[#10243A]/12 pl-5">
+            <p className="flex items-center gap-2 font-display text-xl font-black tracking-[-0.04em] text-[#10243A] sm:text-2xl">
               Agra
-              <MapPin className="h-4 w-4 text-[#256CC5]" />
+              <MapPin className="h-4 w-4 text-[#008C95]" />
             </p>
 
             <p className="mt-1 text-xs font-semibold text-[#64748B] sm:text-sm">
@@ -157,20 +157,20 @@ export default function About() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ duration: 0.45, delay: index * 0.08 }}
-                    className="group flex items-center gap-4 rounded-2xl border border-[#D7EEF2] bg-white/80 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#89C5CE] hover:shadow-[0_16px_34px_-24px_rgba(16,24,40,.35)] sm:p-5"
+                    className="group flex items-center gap-4 rounded-2xl border border-[#D7EEF2] bg-white/80 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#80D6D0] hover:shadow-[0_16px_34px_-24px_rgba(16,24,40,.35)] sm:p-5"
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#EEF8F9] text-[#256CC5] transition group-hover:bg-[#256CC5] group-hover:text-white">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#EEF8F9] text-[#008C95] transition group-hover:bg-[#008C95] group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-extrabold text-[#101828] sm:text-[15px]">
+                      <span className="block text-sm font-extrabold text-[#10243A] sm:text-[15px]">
                         {principle.title}
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-[#64748B] sm:text-sm">
                         {principle.detail}
                       </span>
                     </span>
-                    <MoveUpRight className="h-4 w-4 shrink-0 text-[#98A2B3] transition group-hover:text-[#256CC5]" />
+                    <MoveUpRight className="h-4 w-4 shrink-0 text-[#98A2B3] transition group-hover:text-[#008C95]" />
                   </motion.div>
                 );
               })}
@@ -178,7 +178,7 @@ export default function About() {
 
             <Link
               href="/about"
-              className="group mt-8 inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#101828] px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#256CC5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#256CC5]"
+              className="group mt-8 inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#10243A] px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#008C95] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008C95]"
             >
               Read our story
               <span className="grid h-7 w-7 place-items-center rounded-full bg-white/12 transition group-hover:bg-white/20">
@@ -196,22 +196,21 @@ export default function About() {
           >
             <div
               aria-hidden="true"
-              className="absolute -inset-3 rotate-2 rounded-[2rem] border border-[#256CC5]/75"
+              className="absolute -inset-3 rotate-2 rounded-[2rem] border border-[#008C95]/75"
             />
             <div className="group absolute inset-0 overflow-hidden rounded-[1.7rem] border border-white shadow-[0_34px_80px_-34px_rgba(16,24,40,.55)]">
               <Image
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=80"
-                alt="A team working together around a table"
+                src="/about/about1.jpg"
+                alt="Vision Clicks team"
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 loading="lazy"
-                unoptimized
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101828]/85 via-[#101828]/5 to-[#101828]/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/85 via-[#10243A]/5 to-[#10243A]/10" />
 
-              <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full border border-white/20 bg-[#101828]/35 px-3 py-2 font-mono text-[9px] font-bold tracking-[0.14em] text-white/85 uppercase backdrop-blur-md sm:top-7 sm:left-7">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#89C5CE]" />
+              <div className="absolute top-5 left-5 flex items-center gap-2 rounded-full border border-white/20 bg-[#10243A]/35 px-3 py-2 font-mono text-[9px] font-bold tracking-[0.14em] text-white/85 uppercase backdrop-blur-md sm:top-7 sm:left-7">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#80D6D0]" />
                 The people behind the product
               </div>
 
@@ -227,7 +226,7 @@ export default function About() {
                     </span>
                   </p>
                 </div>
-                <span className="grid h-11 w-11 shrink-0 place-items-center self-end rounded-full bg-[#256CC5] text-white shadow-lg sm:self-auto">
+                <span className="grid h-11 w-11 shrink-0 place-items-center self-end rounded-full bg-[#008C95] text-white shadow-lg sm:self-auto">
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
               </div>

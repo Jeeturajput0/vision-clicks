@@ -31,10 +31,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-[#D7EEF2] bg-white p-5 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#256CC5] text-white">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#008C95] text-white">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="font-display mt-4 text-xl font-bold text-[#101828]">
+              <h2 className="font-display mt-4 text-xl font-bold text-[#10243A]">
                 Our Mission
               </h2>
               <p className="mt-2 leading-relaxed text-[#64748B]">
@@ -43,10 +43,10 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-3xl border border-[#D7EEF2] bg-white p-5 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#256CC5] text-white">
+              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#008C95] text-white">
                 <Eye className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="font-display mt-4 text-xl font-bold text-[#101828]">
+              <h2 className="font-display mt-4 text-xl font-bold text-[#10243A]">
                 Our Vision
               </h2>
               <p className="mt-2 leading-relaxed text-[#64748B]">

@@ -49,7 +49,7 @@ export default function CTA({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute -top-40 right-0 h-[32rem] w-[32rem] rounded-full bg-[#D7EEF2]/70 blur-[130px]" />
             <div className="absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-[#F4F9F9] blur-[110px]" />
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#256CC5]/50 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#008C95]/50 to-transparent" />
           </div>
 
           <div className="relative grid items-center gap-12 p-7 sm:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:p-10">
@@ -62,11 +62,11 @@ export default function CTA({
                 transition={{ delay: 0.1, duration: 0.4 }}
                 className="flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#64748B]"
               >
-                <span className="h-2 w-2 rounded-full bg-[#256CC5]" />
+                <span className="h-2 w-2 rounded-full bg-[#008C95]" />
                 Your next chapter starts here
               </motion.p>
 
-              <h2 className="font-display mt-3 max-w-2xl text-2xl font-bold leading-[1.03] tracking-[-0.02em] text-[#101828] sm:text-5xl lg:text-[3.6rem]">
+              <h2 className="font-display mt-3 max-w-2xl text-2xl font-bold leading-[1.03] tracking-[-0.02em] text-[#10243A] sm:text-5xl lg:text-[3.6rem]">
                 {headingTop}
                 {(headingPrefix || headingHighlight) && (
                   <>
@@ -84,14 +84,14 @@ export default function CTA({
               <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
-                  className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-[#256CC5] px-7 py-4 text-sm font-black text-white shadow-[0_18px_50px_-12px_rgba(198,241,53,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#101828]"
+                  className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-[#008C95] px-7 py-4 text-sm font-black text-white shadow-[0_18px_50px_-12px_rgba(198,241,53,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#10243A]"
                 >
                   {primaryLabel}
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 </Link>
                 <Link
                   href={secondaryHref}
-                  className="group/btn inline-flex items-center justify-center gap-2 rounded-full border border-[#D7EEF2] bg-[#F4F9F9] px-7 py-4 text-sm font-bold text-[#101828] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-black/[0.05]"
+                  className="group/btn inline-flex items-center justify-center gap-2 rounded-full border border-[#D7EEF2] bg-[#F4F9F9] px-7 py-4 text-sm font-bold text-[#10243A] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-black/[0.05]"
                 >
                   {secondaryLabel}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -116,8 +116,8 @@ export default function CTA({
                     style={{ height: size, width: size }}
                   />
                 ))}
-                <span className="absolute left-[18%] top-[14%] h-1.5 w-1.5 rounded-full bg-[#256CC5]/70" />
-                <span className="absolute right-[20%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#256CC5]/50" />
+                <span className="absolute left-[18%] top-[14%] h-1.5 w-1.5 rounded-full bg-[#008C95]/70" />
+                <span className="absolute right-[20%] top-[38%] h-1.5 w-1.5 rounded-full bg-[#008C95]/50" />
               </div>
 
               <div className="relative ml-auto w-full max-w-[280px] border-l border-[#D7EEF2] pl-7">
@@ -130,7 +130,7 @@ export default function CTA({
                     <a
                       key={c.label}
                       href={c.href}
-                      className="group inline-flex items-center gap-2 text-sm font-bold text-[#101828] transition hover:text-[#256CC5] sm:text-[15px]"
+                      className="group inline-flex items-center gap-2 text-sm font-bold text-[#10243A] transition hover:text-[#008C95] sm:text-[15px]"
                     >
                       {c.label}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -139,7 +139,7 @@ export default function CTA({
                 </div>
 
                 <p className="mt-6 flex max-w-[240px] items-start gap-2 text-[13px] leading-relaxed text-[#64748B]">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#256CC5]" />
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#008C95]" />
                   Shop No. 6, 2nd Floor, Sanjay Place, Agra, Uttar Pradesh, India – 282002
                 </p>
               </div>

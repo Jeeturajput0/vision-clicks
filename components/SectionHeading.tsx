@@ -30,12 +30,12 @@ export default function SectionHeading({
       }
     >
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#D7EEF2] bg-[#D7EEF2]/50 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[#475467] uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#256CC5]" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#D7EEF2] bg-[#D7EEF2]/50 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[#64748B] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#008C95]" />
           {eyebrow}
         </span>
       )}
-      <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance text-[#101828] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
+      <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-balance text-[#10243A] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
         {title}{" "}
         {highlight && (
           <span className="font-accent text-gradient">{highlight}</span>

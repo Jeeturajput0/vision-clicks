@@ -26,6 +26,8 @@ export default async function ServicesPage() {
         highlight="the full journey"
         description="Design, engineering, cloud and growth — one senior team covering your full product journey."
         crumb="Services"
+        compact
+        trail={false}
       />
       <ServicesExplorer services={serviceDetails} />
       <Technologies />

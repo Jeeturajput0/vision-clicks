@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
 import { getBlogPost } from "@/lib/blog-store";
+import { renderRichText } from "@/lib/rich-text";
 
 export const instant = false;
 
@@ -44,11 +45,6 @@ export default async function BlogDetailPage({ params }: Props) {
 
   if (!blog) notFound();
 
-  const paragraphs = blog.content
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-
   return (
     <>
       <PageHero
@@ -63,14 +59,14 @@ export default async function BlogDetailPage({ params }: Props) {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#256CC5] transition hover:text-[#101828]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#008C95] transition hover:text-[#10243A]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all blogs
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-[#64748B]">
-            <span className="rounded-full bg-[#EEF8F9] px-3 py-1 text-[#256CC5]">
+            <span className="rounded-full bg-[#EEF8F9] px-3 py-1 text-[#008C95]">
               {blog.category}
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -91,13 +87,10 @@ export default async function BlogDetailPage({ params }: Props) {
             />
           )}
 
-          <article className="mt-8 space-y-5 text-base leading-8 text-[#475467]">
-            {paragraphs.map((paragraph, index) => (
-              <p key={index} className="whitespace-pre-line">
-                {paragraph}
-              </p>
-            ))}
-          </article>
+          <article
+            className="rich-content mt-8 text-base leading-8 text-[#64748B]"
+            dangerouslySetInnerHTML={{ __html: renderRichText(blog.content) }}
+          />
         </div>
       </section>
 

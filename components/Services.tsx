@@ -66,14 +66,6 @@ function getServiceImage(title: string, index: number) {
   return SERVICE_IMAGES[index % SERVICE_IMAGES.length];
 }
 
-const CARD_PALETTES = [
-  "from-[#10264d] via-[#0a1b38] to-[#071225]",
-  "from-[#18325f] via-[#102747] to-[#09172d]",
-  "from-[#0c2a4d] via-[#091e3a] to-[#071225]",
-  "from-[#1a3154] via-[#111f39] to-[#091225]",
-  "from-[#10254a] via-[#0c1d38] to-[#091225]",
-];
-
 // Service Card
 function ServiceCard({
   service,
@@ -87,7 +79,6 @@ function ServiceCard({
   onToggle: () => void;
 }) {
   const Icon = service.icon;
-  const palette = CARD_PALETTES[index % CARD_PALETTES.length];
   const serviceImage = getServiceImage(service.title, index);
 
   return (
@@ -97,11 +88,10 @@ function ServiceCard({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
       className={cn(
-        "group relative flex h-[520px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-b shadow-[0_24px_70px_-32px_rgba(3,10,26,0.9)] transition-all duration-500",
-        palette,
+        "group relative flex h-[460px] flex-col overflow-hidden rounded-[22px] border border-[#D7EEF2] bg-white shadow-[0_18px_45px_-30px_rgba(16,24,40,.35)] transition-all duration-500",
         open
-          ? "border-[#89C5CE]/70"
-          : "hover:-translate-y-2 hover:border-[#89C5CE]/50",
+          ? "border-[#80D6D0] shadow-[0_24px_55px_-28px_rgba(14,111,103,.32)]"
+          : "hover:-translate-y-2 hover:border-[#80D6D0] hover:shadow-[0_24px_55px_-28px_rgba(14,111,103,.32)]",
       )}
     >
       <button
@@ -111,63 +101,46 @@ function ServiceCard({
         aria-label={`${open ? "Collapse" : "Expand"} ${service.title} details`}
         className="relative flex h-full w-full cursor-pointer flex-col overflow-hidden text-left"
       >
-        {/* Background grid */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:42px_42px]"
-        />
-
         {/* Card header */}
-        <div className="absolute top-5 left-5 z-10 flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur">
+        <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-[#008C95] shadow-[0_8px_20px_-10px_rgba(16,24,40,.45)]">
             <Icon className="h-4 w-4" aria-hidden="true" />
-          </span>
-
-          <span className="font-mono text-[10px] font-bold tracking-[0.18em] text-white/80 uppercase">
-            {service.tagline}
           </span>
         </div>
 
-        <span className="absolute top-5 right-5 z-10 font-mono text-xs font-bold text-white/70">
+        <span className="absolute top-5 right-5 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/90 font-mono text-[10px] font-bold text-[#64748B] shadow-sm">
           {String(index + 1).padStart(2, "0")}
         </span>
 
         {/* REAL SERVICE IMAGE */}
-        <div className="relative z-[1] mx-5 mt-16 h-[300px] shrink-0 overflow-hidden rounded-[18px] border border-white/15 bg-[#09182f] shadow-[0_22px_50px_rgba(0,0,0,0.38)]">
+        <div className="relative z-[1] mx-4 mt-4 h-[238px] shrink-0 overflow-hidden rounded-[16px] bg-[#EDF7F8]">
           <Image
             src={serviceImage}
             alt={service.title}
             fill
             sizes="(max-width: 768px) 90vw, 340px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
-
-          {/* Image overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071225]/80 via-transparent to-[#071225]/10" />
-
-          {/* Image icon */}
-          <div className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-xl border border-white/20 bg-[#101828]/70 text-white backdrop-blur-md">
-            <Icon className="h-5 w-5" />
-          </div>
-
-          {/* Bottom image label */}
-          <div className="absolute bottom-4 left-4 right-4">
-            <span className="inline-flex rounded-md border border-white/20 bg-[#101828]/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-              {service.tagline}
-            </span>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#10243A]/20 via-transparent to-transparent" />
         </div>
 
         {/* Card title and footer */}
-        <div className="relative z-[2] mt-auto px-6 pb-6">
-          <h3 className="max-w-[290px] text-[25px] leading-[1.08] font-black tracking-[-0.035em] text-white uppercase">
+        <div className="relative z-[2] mt-auto px-5 pb-5">
+          <p className="mb-2 text-[10px] font-bold tracking-[0.16em] text-[#008C95] uppercase">
+            {service.tagline}
+          </p>
+          <h3 className="max-w-[290px] text-[21px] leading-[1.12] font-black tracking-[-0.025em] text-[#10243A]">
             {service.title}
           </h3>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-            <span className="text-xs text-white/70">View service</span>
+          <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-[#64748B]">
+            {service.description}
+          </p>
 
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white transition-transform duration-300 group-hover:translate-x-1">
+          <div className="mt-4 flex items-center justify-between border-t border-[#E7F1F3] pt-3">
+            <span className="text-xs font-bold text-[#64748B]">Explore service</span>
+
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#EDF7F8] text-[#008C95] transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#008C95] group-hover:text-white">
               {open ? (
                 <Minus className="h-4 w-4" />
               ) : (
@@ -189,7 +162,7 @@ function ServiceCard({
               duration: 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute inset-x-0 bottom-0 z-20 max-h-[78%] overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#F4F9F9] p-6 text-[#101828]"
+            className="absolute inset-x-0 bottom-0 z-20 max-h-[78%] overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#F4F9F9] p-6 text-[#10243A]"
           >
             <div className="flex items-start justify-between gap-4">
               <p className="text-sm leading-relaxed text-[#64748B]">
@@ -199,7 +172,7 @@ function ServiceCard({
               <button
                 type="button"
                 onClick={onToggle}
-                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full bg-[#101828] text-white"
+                className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full bg-[#10243A] text-white"
                 aria-label={`Close ${service.title} details`}
               >
                 <Minus className="h-4 w-4" />
@@ -210,9 +183,9 @@ function ServiceCard({
               {service.deliverables.map((deliverable) => (
                 <li
                   key={deliverable}
-                  className="flex items-start gap-2 text-[13px] font-medium text-[#475467]"
+                  className="flex items-start gap-2 text-[13px] font-medium text-[#64748B]"
                 >
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#256CC5]" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#008C95]" />
                   {deliverable}
                 </li>
               ))}
@@ -220,13 +193,13 @@ function ServiceCard({
 
             <div className="mt-5 flex items-center justify-between border-t border-[#D7EEF2] pt-4">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B]">
-                <Clock className="h-3.5 w-3.5 text-[#256CC5]" />
+                <Clock className="h-3.5 w-3.5 text-[#008C95]" />
                 {service.timeline}
               </span>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#256CC5] px-4 py-2.5 text-[13px] font-bold text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#008C95] px-4 py-2.5 text-[13px] font-bold text-white"
               >
                 Get quote
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -247,7 +220,7 @@ function CustomBuildCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="noise relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl bg-[#256CC5] p-7 text-white"
+      className="noise relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl bg-[#008C95] p-7 text-white"
     >
       <div aria-hidden="true" className="absolute inset-0">
         <div className="bg-dots-light absolute inset-0 opacity-40" />
@@ -273,7 +246,7 @@ function CustomBuildCard() {
 
       <Link
         href="/contact"
-        className="relative mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#256CC5] transition hover:bg-[#101828] hover:text-white"
+        className="relative mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#008C95] transition hover:bg-[#10243A] hover:text-white"
       >
         Get free consultation
         <ArrowUpRight className="h-4 w-4" />
@@ -407,7 +380,7 @@ export default function Services({
             {/* Desktop horizontal scroll */}
             <div
               ref={trackViewportRef}
-              className="mt-5 hidden w-full overflow-hidden md:block"
+              className=" hidden w-full overflow-hidden md:block"
             >
               <div
                 ref={trackRef}
@@ -460,14 +433,28 @@ export default function Services({
 
         {/* View all button */}
         {showViewAll && (
-          <div className="mt-10 flex justify-center">
+          <div className="mt-5 flex justify-center">
+           <div className="flex flex-wrap items-center gap-4">
+            {/* Primary Button */}
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2 rounded-2xl bg-[#256CC5] px-7 py-3.5 text-sm font-bold text-white shadow-[0_18px_40px_-18px_rgba(37,99,235,0.35)] transition hover:bg-[#101828]"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3478F6] px-9 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-[0_8px_25px_rgba(37,99,235,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)]"
             >
-              View all {allServices.length} services
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              View Full Service Scope
+              <ArrowRight
+                size={19}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
             </Link>
+
+            {/* Secondary Button */}
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full border border-[#D1D5DB] bg-white px-9 py-4 text-sm font-bold uppercase tracking-wide text-[#10243A] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB] hover:text-[#2563EB] hover:shadow-lg"
+            >
+              Request Project Proposal
+            </Link>
+          </div>
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Link from "next/link";
+import { connection } from "next/server";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -9,8 +10,10 @@ import Testimonials from "@/components/Testimonials";
 import Technologies from "@/components/Technologies";
 import TrustedTeams from "@/components/TrustedTeams";
 import CTA from "@/components/CTA";
-import StackingBlogCards from "@/components/StackingBlogCards";
-import RotatingBrandRing from "@/components/RotatingBrandRing";
+import FAQ from "@/components/FAQ";
+// import LatestBlogs from "@/components/LatestBlogs";
+import { getAllFaqs } from "@/lib/faq-store";
+import { getPublishedBlogPosts } from "@/lib/blog-store";
 const logos = [
   "TechCorp",
   "Innovate Labs",
@@ -18,14 +21,20 @@ const logos = [
   "CloudNova",
 ];
 
-// Home page — clean paper narrative, ink + teal/royal blue accents
-export default function Home() {
+// Home page — clean paper narrative, ink + FAQ-inspired teal accents
+export default async function Home() {
+  await connection();
+  const [faqs, blogPosts] = await Promise.all([
+    getAllFaqs(),
+    getPublishedBlogPosts(),
+  ]);
+
   return (
     <>
       <Link
         href="/contact"
         aria-label="Get a quote"
-        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 items-center justify-center rounded-l-2xl border border-white/10 bg-[#256CC5] px-3 py-5 text-[13px] font-bold tracking-[0.08em] text-white shadow-[0_16px_40px_-14px_rgba(37,99,235,.75)] transition-colors hover:bg-[#101828] md:flex"
+        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 items-center justify-center rounded-l-2xl border border-white/10 bg-[#008C95] px-3 py-5 text-[13px] font-bold tracking-[0.08em] text-white shadow-[0_16px_40px_-14px_rgba(0,140,149,.45)] transition-colors hover:bg-[#10243A] md:flex"
       >
         <span
           className="whitespace-nowrap"
@@ -41,12 +50,13 @@ export default function Home() {
       <About />
       <Services limit={8} showViewAll />
       <Process />
-      <WhyChoose />
-      <RotatingBrandRing/>
-      {/* <Engagement /> */}
       <Technologies />
+      <WhyChoose />
+      {/* <RotatingBrandRing/> */}
+      {/* <Engagement /> */}
       <Testimonials />
-      {/* <FAQ /> */}
+      {/* <LatestBlogs blogs={blogPosts.slice(0, 2)} /> */}
+      <FAQ items={faqs} />
 
       <CTA/>
       

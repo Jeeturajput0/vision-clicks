@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getAdminPassword } from "@/lib/admin-auth";
 import { isAdminRequestAuthorised } from "@/lib/admin-api";
 import { getAllServiceDetails, saveServiceDetails } from "@/lib/service-store";
+import { sanitizeRichText } from "@/lib/rich-text";
 import type { ServiceDetail } from "@/data/service-details";
 
 export async function GET() {
@@ -11,7 +12,10 @@ export async function GET() {
   }
 
   try {
-    const services = await getAllServiceDetails();
+    const services = (await getAllServiceDetails()).map((service) => ({
+      ...service,
+      description: sanitizeRichText(service.description),
+    }));
     return NextResponse.json({
       services,
       configured: Boolean(getAdminPassword()),
@@ -63,7 +67,12 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const services = await saveServiceDetails(body.services);
+    const services = await saveServiceDetails(
+      body.services.map((service) => ({
+        ...service,
+        description: sanitizeRichText(service.description),
+      })),
+    );
     revalidatePath("/", "layout");
     return NextResponse.json({ services });
   } catch (error) {

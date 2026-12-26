@@ -47,21 +47,21 @@ export default function AdminLoginForm() {
   if (configured === null) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#F4F9F9]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#256CC5]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#008C95]" />
       </main>
     );
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#101828] px-4">
+    <main className="grid min-h-screen place-items-center bg-[#10243A] px-4">
       <div className="w-full max-w-md rounded-[28px] border border-white/10 bg-white p-7 shadow-2xl sm:p-9">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#256CC5] text-white">
+        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#008C95] text-white">
           <Layers3 className="h-6 w-6" />
         </span>
-        <p className="mt-7 font-mono text-[10px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
+        <p className="mt-7 font-mono text-[10px] font-bold tracking-[0.18em] text-[#008C95] uppercase">
           Vision Clicks
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[#101828]">
+        <h1 className="mt-2 font-display text-3xl font-bold text-[#10243A]">
           Admin dashboard
         </h1>
         <p className="mt-2 text-sm text-[#64748B]">
@@ -85,7 +85,7 @@ export default function AdminLoginForm() {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 outline-none focus:border-[#256CC5]"
+              className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 outline-none focus:border-[#008C95]"
               required
             />
             {loginError && (
@@ -96,7 +96,7 @@ export default function AdminLoginForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-5 w-full rounded-xl bg-[#256CC5] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#101828] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-5 w-full rounded-xl bg-[#008C95] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#10243A] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Signing in..." : "Open dashboard"}
             </button>
@@ -104,7 +104,7 @@ export default function AdminLoginForm() {
         )}
         <Link
           href="/"
-          className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#64748B] hover:text-[#256CC5]"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#64748B] hover:text-[#008C95]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to website

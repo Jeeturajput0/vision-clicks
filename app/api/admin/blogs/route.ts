@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { isAdminRequestAuthorised } from "@/lib/admin-api";
 import { getAllBlogPosts, saveBlogPosts } from "@/lib/blog-store";
 import type { BlogPost } from "@/data/blog-details";
+import { sanitizeRichText } from "@/lib/rich-text";
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -14,7 +15,7 @@ function normaliseBlog(blog: BlogPost): BlogPost {
     title: blog.title.trim(),
     category: blog.category.trim(),
     excerpt: blog.excerpt.trim(),
-    content: blog.content.trim(),
+    content: sanitizeRichText(blog.content.trim()),
     coverImage: (blog.coverImage || "").trim(),
     author: (blog.author || "").trim() || "Vision Clicks Team",
     publishedAt: (blog.publishedAt || "").trim() || todayIso(),
@@ -28,7 +29,10 @@ export async function GET() {
   }
 
   try {
-    const blogs = await getAllBlogPosts();
+    const blogs = (await getAllBlogPosts()).map((blog) => ({
+      ...blog,
+      content: sanitizeRichText(blog.content),
+    }));
     return NextResponse.json({ blogs });
   } catch (error) {
     console.error("Failed to load blogs:", error);

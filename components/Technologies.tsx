@@ -43,14 +43,14 @@ function MarqueeRow({
                   <span
                     className={
                       accent
-                        ? "font-accent px-4 text-3xl text-[#256CC5] sm:px-6 sm:text-4xl md:text-5xl lg:text-6xl"
-                        : "font-display px-4 text-2xl font-bold uppercase tracking-tight text-[#101828] sm:px-6 sm:text-3xl md:text-4xl lg:text-5xl"
+                        ? "font-accent px-4 text-3xl text-[#008C95] sm:px-6 sm:text-4xl md:text-5xl lg:text-6xl"
+                        : "font-display px-4 text-2xl font-bold uppercase tracking-tight text-[#10243A] sm:px-6 sm:text-3xl md:text-4xl lg:text-5xl"
                     }
                   >
                     {name}
                   </span>
 
-                  <span className="text-xs text-[#256CC5] sm:text-sm" aria-hidden>
+                  <span className="text-xs text-[#008C95] sm:text-sm" aria-hidden>
                     ✦
                   </span>
                 </span>
@@ -67,7 +67,7 @@ export default function Technologies() {
   return (
     <section
       aria-label="Technologies we master"
-      className="relative overflow-hidden bg-[#F4F9F9] py-16 sm:py-20"
+      className="relative overflow-hidden bg-[#F4F9F9] py-16 sm:py-10"
     >
       {/* Fine grid backdrop */}
       <div
@@ -75,7 +75,7 @@ export default function Technologies() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.06) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(0,140,149,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,140,149,0.06) 1px, transparent 1px)",
           backgroundSize: "64px 64px",
         }}
       />

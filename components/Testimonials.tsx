@@ -65,13 +65,13 @@ function Stars({ rating }: { rating: number }) {
           key={i}
           className={
             i < Math.round(rating)
-              ? "h-3.5 w-3.5 fill-[#256CC5] text-[#58AAB5]"
+              ? "h-3.5 w-3.5 fill-[#008C95] text-[#58AAB5]"
               : "h-3.5 w-3.5 fill-neutral-200 text-neutral-200"
           }
           aria-hidden="true"
         />
       ))}
-      <span className="ml-1 text-xs font-extrabold text-[#101828]">
+      <span className="ml-1 text-xs font-extrabold text-[#10243A]">
         {rating.toFixed(1)}
       </span>
     </span>
@@ -80,9 +80,9 @@ function Stars({ rating }: { rating: number }) {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex h-[210px] w-[300px] shrink-0 flex-col rounded-3xl border border-[#D7EEF2] bg-white p-5 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#256CC5] sm:w-[380px]">
+    <article className="flex h-auto min-h-[260px] w-[300px] shrink-0 flex-col rounded-3xl border border-[#D7EEF2] bg-white p-5 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#008C95] sm:w-[380px]">
       <div className="flex items-center justify-between gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#256CC5]">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#008C95]">
           <Quote className="h-4 w-4 text-white" aria-hidden="true" />
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D7EEF2] bg-[#F4F9F9] px-3 py-1 text-[11px] font-bold text-[#344054]">
@@ -95,19 +95,19 @@ function ReviewCard({ review }: { review: Review }) {
         <Stars rating={review.rating} />
       </div>
 
-      <p className="mt-2 line-clamp-3 flex-1 text-[15px] leading-relaxed text-[#64748B]">
+      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[#64748B]">
         “{review.quote}”
       </p>
 
       <div className="mt-1 flex items-center gap-2.5 ">
         <span
           aria-hidden="true"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#101828] text-[12px] font-black text-[#89C5CE]"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#10243A] text-[12px] font-black text-[#80D6D0]"
         >
           {review.initials}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-extrabold text-[#101828]">
+          <p className="truncate text-sm font-extrabold text-[#10243A]">
             {review.reviewer}
           </p>
           <p className="truncate text-xs font-medium text-[#64748B]">

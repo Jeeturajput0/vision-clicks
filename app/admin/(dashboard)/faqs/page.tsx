@@ -146,10 +146,10 @@ export default function AdminFaqsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
+        <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#008C95] uppercase">
           Dashboard
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold text-[#101828]">
+        <h1 className="mt-1 font-display text-3xl font-bold text-[#10243A]">
           FAQs
         </h1>
         <p className="mt-1 text-sm text-[#64748B]">
@@ -160,13 +160,13 @@ export default function AdminFaqsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-[#D7EEF2] bg-white p-5">
           <p className="text-xs font-bold text-[#64748B]">Total FAQs</p>
-          <p className="mt-2 text-3xl font-black text-[#101828]">
+          <p className="mt-2 text-3xl font-black text-[#10243A]">
             {faqs.length}
           </p>
         </div>
         <div className="rounded-2xl border border-[#D7EEF2] bg-white p-5">
           <p className="text-xs font-bold text-[#64748B]">Showing</p>
-          <p className="mt-2 text-3xl font-black text-[#256CC5]">
+          <p className="mt-2 text-3xl font-black text-[#008C95]">
             {filteredFaqs.length}
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function AdminFaqsPage() {
             href="/faq"
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-black text-[#256CC5] hover:text-[#101828]"
+            className="mt-2 inline-flex items-center gap-1 text-sm font-black text-[#008C95] hover:text-[#10243A]"
           >
             /faq
           </a>
@@ -191,13 +191,13 @@ export default function AdminFaqsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search FAQs"
-              className="w-full rounded-xl border border-[#D7EEF2] py-3 pr-4 pl-10 text-sm outline-none focus:border-[#256CC5]"
+              className="w-full rounded-xl border border-[#D7EEF2] py-3 pr-4 pl-10 text-sm outline-none focus:border-[#008C95]"
             />
           </div>
           <button
             type="button"
             onClick={openNewFaq}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#256CC5] px-5 py-3 text-sm font-bold text-white hover:bg-[#101828]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#008C95] px-5 py-3 text-sm font-bold text-white hover:bg-[#10243A]"
           >
             <Plus className="h-4 w-4" />
             Add FAQ
@@ -205,7 +205,7 @@ export default function AdminFaqsPage() {
         </div>
 
         {notice && (
-          <div className="mx-4 mt-4 flex items-center gap-2 rounded-xl border border-[#BCDFE4] bg-[#EEF8F9] px-4 py-3 text-sm font-bold text-[#256CC5] sm:mx-5">
+          <div className="mx-4 mt-4 flex items-center gap-2 rounded-xl border border-[#BCDFE4] bg-[#EEF8F9] px-4 py-3 text-sm font-bold text-[#008C95] sm:mx-5">
             <Check className="h-4 w-4" />
             {notice}
           </div>
@@ -213,7 +213,7 @@ export default function AdminFaqsPage() {
 
         {loading ? (
           <div className="grid place-items-center px-5 py-16">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#256CC5]" />
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#008C95]" />
           </div>
         ) : (
           <div className="divide-y divide-[#EEF8F9]">
@@ -226,10 +226,10 @@ export default function AdminFaqsPage() {
                 >
                   <div className="min-w-0">
                     <div className="flex items-start gap-2">
-                      <span className="mt-0.5 rounded-full bg-[#EEF8F9] px-2 py-0.5 text-[10px] font-bold text-[#256CC5]">
+                      <span className="mt-0.5 rounded-full bg-[#EEF8F9] px-2 py-0.5 text-[10px] font-bold text-[#008C95]">
                         {index + 1}
                       </span>
-                      <h2 className="font-bold text-[#101828]">{faq.question}</h2>
+                      <h2 className="font-bold text-[#10243A]">{faq.question}</h2>
                     </div>
                     <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#64748B]">
                       {faq.answer}
@@ -239,7 +239,7 @@ export default function AdminFaqsPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(index)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#475467] hover:border-[#89C5CE] hover:text-[#256CC5]"
+                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B] hover:border-[#80D6D0] hover:text-[#008C95]"
                       aria-label={`Edit ${faq.question}`}
                     >
                       <Pencil className="h-4 w-4" />
@@ -268,14 +268,14 @@ export default function AdminFaqsPage() {
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-[100] grid place-items-center bg-[#101828]/50 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[100] grid place-items-center bg-[#10243A]/50 p-4 backdrop-blur-sm">
           <div className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white shadow-2xl">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D7EEF2] bg-white px-5 py-4 sm:px-6">
               <div>
-                <p className="text-xs font-bold text-[#256CC5]">
+                <p className="text-xs font-bold text-[#008C95]">
                   {editingIndex !== null ? "Edit FAQ" : "New FAQ"}
                 </p>
-                <h2 className="mt-1 text-lg font-black text-[#101828]">
+                <h2 className="mt-1 text-lg font-black text-[#10243A]">
                   {editingIndex !== null ? "Update question" : "Create question"}
                 </h2>
               </div>
@@ -297,7 +297,7 @@ export default function AdminFaqsPage() {
                   onChange={(event) =>
                     setSelected({ ...selected, question: event.target.value })
                   }
-                  className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5]"
+                  className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#008C95]"
                 />
               </label>
               <label className="text-sm font-bold text-[#344054]">
@@ -308,7 +308,7 @@ export default function AdminFaqsPage() {
                     setSelected({ ...selected, answer: event.target.value })
                   }
                   rows={6}
-                  className="mt-2 w-full resize-y rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm leading-relaxed font-normal outline-none focus:border-[#256CC5]"
+                  className="mt-2 w-full resize-y rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm leading-relaxed font-normal outline-none focus:border-[#008C95]"
                 />
               </label>
             </div>
@@ -317,7 +317,7 @@ export default function AdminFaqsPage() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-xl border border-[#D7EEF2] px-5 py-3 text-sm font-bold text-[#475467]"
+                className="rounded-xl border border-[#D7EEF2] px-5 py-3 text-sm font-bold text-[#64748B]"
               >
                 Cancel
               </button>
@@ -329,7 +329,7 @@ export default function AdminFaqsPage() {
                   !selected.question.trim() ||
                   !selected.answer.trim()
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-[#256CC5] px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#008C95] px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 {saving ? "Saving..." : "Save FAQ"}

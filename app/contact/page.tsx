@@ -43,6 +43,8 @@ export default function ContactPage() {
         highlight="great together"
         description="Ready to start your next project? We'd love to hear from you. Get in touch and let's discuss how we can help your business grow"
         crumb="Contact"
+        compact
+        trail={false}
       />
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -53,19 +55,23 @@ export default function ContactPage() {
               key={c.title}
               href={c.href}
               target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="group rounded-3xl border border-[#D7EEF2] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#256CC5]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
+              rel={
+                c.href.startsWith("http") ? "noopener noreferrer" : undefined
+              }
+              className="group rounded-3xl border border-[#D7EEF2] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#008C95]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
             >
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#256CC5] text-white transition-all duration-300 group-hover:bg-[#101828]">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#008C95] text-white transition-all duration-300 group-hover:bg-[#10243A]">
                 <c.icon className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h2 className="font-display mt-5 text-lg font-bold text-[#101828]">{c.title}</h2>
+              <h2 className="font-display mt-5 text-lg font-bold text-[#10243A]">
+                {c.title}
+              </h2>
               {c.lines.map((l) => (
                 <p key={l} className="mt-1 text-sm text-[#64748B]">
                   {l}
                 </p>
               ))}
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#256CC5]">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#008C95]">
                 {c.action}
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
@@ -75,40 +81,8 @@ export default function ContactPage() {
 
         {/* Form + side panel */}
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
-          <ContactForm />
-          <aside className="noise relative overflow-hidden rounded-[1.75rem] bg-[#256CC5] p-7 text-white sm:p-8">
-            <div aria-hidden="true" className="absolute inset-0">
-              <div className="bg-dots-light absolute inset-0 opacity-30" />
-              <div className="absolute -top-16 -right-16 h-52 w-52 rounded-full bg-black/10 blur-[80px]" />
-              <div className="absolute -bottom-16 -left-16 h-52 w-52 rounded-full bg-white/20 blur-[80px]" />
-            </div>
-            <div className="relative">
-              <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-white uppercase">
-                Why contact us
-              </p>
-              <h3 className="font-display mt-2 text-xl font-bold">
-                Reply within <span className="font-accent font-normal text-white">24 hours.</span>
-              </h3>
-              <ul className="mt-5 space-y-4 text-sm leading-relaxed text-white/75">
-                {[
-                  "Free 30-minute discovery call — no commitment",
-                  "Fixed quote with timeline, not hourly guesswork",
-                  "NDA signed before the first call, if you want",
-                  "Senior team only — no juniors learning on your project",
-                ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/15 p-4 text-sm font-semibold text-white">
-                <Clock className="h-4 w-4 shrink-0 text-white" />
-                Average first response: under 24 hours
-              </div>
-            </div>
-          </aside>
-        </div>
+          <ContactForm />     
+         </div>
       </section>
 
       <CTA />

@@ -63,11 +63,11 @@ export default function Stats() {
               key={s.label}
               className={"text-center " + (i > 0 ? "lg:border-l lg:border-[#D7EEF2]" : "")}
             >
-              <dd className="font-display text-3xl font-bold tracking-tight text-[#101828] sm:text-4xl">
+              <dd className="font-display text-3xl font-bold tracking-tight text-[#10243A] sm:text-4xl">
                 <Counter value={s.value} suffix={s.suffix} decimals={("decimals" in s ? (s as { decimals?: number }).decimals : 0) ?? 0} />
               </dd>
               <dt className="mt-1.5 flex items-center justify-center gap-1.5 text-[13px] font-medium text-[#64748B]">
-                <span className="h-1 w-1 rounded-full bg-[#256CC5]" />
+                <span className="h-1 w-1 rounded-full bg-[#008C95]" />
                 {s.label}
               </dt>
             </div>

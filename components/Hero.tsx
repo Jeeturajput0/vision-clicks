@@ -1,6 +1,7 @@
 
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
+import Image from "next/image";
 
 
 import {
@@ -9,8 +10,6 @@ import {
   Smartphone,
   Palette,
   Bot,
-  CloudCogIcon,
-  DatabaseCheck,
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
@@ -76,7 +75,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="font-display max-w-2xl text-5xl leading-[1.05] font-black tracking-[-0.055em] text-[#10243A] sm:text-6xl lg:text-[68px]"
+            className="font-display max-w-2xl text-4xl leading-[1.05] font-black tracking-[-0.055em] text-[#10243A] sm:text-6xl lg:text-[60px]"
           >
             We Build Digital
             <span className="block text-gradient">
@@ -92,7 +91,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-6 max-w-xl text-base leading-8 text-[#64748B] sm:text-lg"
+            className="mt-4 max-w-xl text-base leading-5 text-[#64748B] sm:text-lg"
           >
             We combine strategy, creative design and powerful
             technology to build websites, applications and
@@ -104,7 +103,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-5 flex flex-wrap items-center gap-4"
           >
             <a
               href="#contact"
@@ -152,9 +151,14 @@ export default function Hero() {
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#006B73] to-[#16B8B0] text-white shadow-lg">
               <Sparkles size={30} />
             </div>
-            <p className="mt-3 font-display text-lg font-black text-[#10243A]">
-              VisionClicks
-            </p>
+            <Image
+              src="/vision-clicks-logo.png"
+              alt="Vision Clicks"
+              width={180}
+              height={52}
+              priority
+              className="mt-3 h-auto w-[132px] object-contain"
+            />
             <p className="text-[10px] font-semibold tracking-widest text-[#008C95]">
               DIGITAL INNOVATION
             </p>

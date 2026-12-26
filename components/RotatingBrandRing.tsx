@@ -19,7 +19,7 @@ const brands = [
 
 export default function RotatingBrandRing() {
   return (
-    <section className="group relative flex min-h-[220px] w-full items-center justify-center overflow-hidden bg-[#F4F9F9] py-[10px] text-[#101828] max-[640px]:min-h-[550px]">
+    <section className="group relative flex min-h-[220px] w-full items-center justify-center overflow-hidden bg-[#F4F9F9] py-[10px] text-[#10243A] max-[640px]:min-h-[550px]">
       {/* Background grid */}
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(16,24,40,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,24,40,0.05)_1px,transparent_1px)] [background-size:155px_155px]" />
 
@@ -36,11 +36,11 @@ export default function RotatingBrandRing() {
                   className={`absolute top-1/2 left-1/2 mt-[-35px] ml-[-105px] w-[210px] [transform:rotateY(var(--angle))_translateZ(460px)] [transform-style:preserve-3d] max-[1024px]:[transform:rotateY(var(--angle))_translateZ(380px)] max-[640px]:mt-[-25px] max-[640px]:ml-[-65px] max-[640px]:w-[130px] max-[640px]:[transform:rotateY(var(--angle))_translateZ(220px)] ${brand.angle}`}
                 >
                   <div className="flex flex-col items-center text-center whitespace-nowrap [backface-visibility:visible]">
-                    <span className="text-[clamp(20px,2.4vw,35px)] font-black leading-none tracking-[-1.5px] text-[#101828] [animation:rotating-brand-name_5s_ease-in-out_infinite_alternate] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] max-[640px]:text-[18px]">
+                    <span className="text-[clamp(20px,2.4vw,35px)] font-black leading-none tracking-[-1.5px] text-[#10243A] [animation:rotating-brand-name_5s_ease-in-out_infinite_alternate] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] max-[640px]:text-[18px]">
                       {brand.name}
                     </span>
 
-                    <span className="mt-[7px] font-[Georgia,serif] text-[clamp(20px,2vw,31px)] italic text-[#0E6F67] [animation:rotating-brand-sub_5s_ease-in-out_infinite_alternate] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] max-[640px]:text-[18px]">
+                    <span className="mt-[7px] font-[Georgia,serif] text-[clamp(20px,2vw,31px)] italic text-[#006B73] [animation:rotating-brand-sub_5s_ease-in-out_infinite_alternate] group-hover:[animation-play-state:paused] motion-reduce:[animation:none] max-[640px]:text-[18px]">
                       {brand.sub}
                     </span>
                   </div>
@@ -50,7 +50,7 @@ export default function RotatingBrandRing() {
           </div>
         </div>
 
-        <p className="mt-5 text-center text-[12px] font-extrabold tracking-[0.22em] text-[#256CC5] max-[640px]:text-[10px] max-[640px]:tracking-[0.18em]">
+        <p className="mt-5 text-center text-[12px] font-extrabold tracking-[0.22em] text-[#008C95] max-[640px]:text-[10px] max-[640px]:tracking-[0.18em]">
           <span>VISION CLICKS</span>
           <span className="mt-[5px] block text-[9px] font-medium tracking-[0.16em] text-[#64748B] max-[640px]:text-[7px] max-[640px]:tracking-[0.1em]">
             BUILT ON TRUST · POWERED BY INNOVATION

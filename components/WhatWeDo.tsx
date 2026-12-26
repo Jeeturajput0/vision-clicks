@@ -45,12 +45,12 @@ export default function WhatWeDo() {
                     transition={{ duration: 0.45, delay: i * 0.08 }}
                     className="flex gap-4 rounded-2xl border border-[#D7EEF2] bg-white p-5"
                   >
-                    <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#256CC5] text-sm font-bold text-white">
+                    <span className="font-display grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#008C95] text-sm font-bold text-white">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
-                      <span className="flex items-center gap-2 text-[15px] font-bold text-[#101828]">
-                        <CheckCircle2 className="h-4 w-4 text-[#256CC5]" />
+                      <span className="flex items-center gap-2 text-[15px] font-bold text-[#10243A]">
+                        <CheckCircle2 className="h-4 w-4 text-[#008C95]" />
                         {p.t}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-[#64748B]">{p.d}</span>
@@ -82,7 +82,7 @@ export default function WhatWeDo() {
                     <p className="text-sm font-extrabold text-white">Web • Mobile • Enterprise • Cloud</p>
                     <p className="font-mono text-[11px] tracking-wider text-volt-300 uppercase">Sprint-based delivery</p>
                   </div>
-                  <span className="rounded-full bg-[#256CC5] px-3 py-1.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-[#008C95] px-3 py-1.5 text-xs font-bold text-white">
                     Agile
                   </span>
                 </div>

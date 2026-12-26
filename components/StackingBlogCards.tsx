@@ -11,8 +11,8 @@ const blogs = [
     review:
       "From start to finish, the service was professional, friendly and excellent.",
     author: "GOOGLE REVIEW · SHIMLA SPICE",
-    color: "#f4dfe7",
-    accent: "#d00060",
+    color: "#F4F9F9",
+    accent: "#008C95",
     image:
       "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200",
   },
@@ -25,8 +25,8 @@ const blogs = [
     review:
       "Dave did an excellent job designing the website for Eden Community Association.",
     author: "GOOGLE REVIEW · EDEN COMMUNITY",
-    color: "#f7efbd",
-    accent: "#c0005b",
+    color: "#E5F7F5",
+    accent: "#006B73",
     image:
       "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200",
   },
@@ -39,8 +39,8 @@ const blogs = [
     review:
       "Working with the team was seamless from start to finish.",
     author: "GOOGLE REVIEW · BARGAIN EXCHANGE",
-    color: "#d7f1f8",
-    accent: "#c00060",
+    color: "#D9F3F2",
+    accent: "#008C95",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200",
   },
@@ -53,8 +53,8 @@ const blogs = [
     review:
       "Efficient, friendly, effective. Really pleased with my new website.",
     author: "GOOGLE REVIEW · GATEWAYS EDUCATION",
-    color: "#e0efdc",
-    accent: "#c00060",
+    color: "#EFFAFB",
+    accent: "#006B73",
     image:
       "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200",
   },
@@ -62,16 +62,16 @@ const blogs = [
 
 export default function StackingBlogCards() {
   return (
-    <section className="bg-[#111111] px-3 py-20 md:px-8">
+    <section className="bg-[#10243A] px-3 py-20 md:px-8">
 
       {/* Section Heading */}
       <div className="mx-auto mb-16 max-w-7xl text-center text-white">
-        <span className="text-sm uppercase tracking-[5px] text-[#256CC5]">
+        <span className="text-sm uppercase tracking-[5px] text-[#008C95]">
           Our Latest Projects
         </span>
 
         <h2 className="mt-5 text-4xl font-black md:text-6xl">
-          Selected <span className="text-[#256CC5]">Works.</span>
+          Selected <span className="text-[#008C95]">Works.</span>
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-gray-400">
@@ -99,7 +99,7 @@ export default function StackingBlogCards() {
 
               <div className="mb-9 flex items-center gap-3 text-xs font-medium tracking-widest text-gray-700">
                 <span>{blog.number}</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-[#256CC5]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#008C95]" />
                 <span>{blog.category}</span>
               </div>
 
@@ -130,7 +130,7 @@ export default function StackingBlogCards() {
 
               <a
                 href="#contact"
-                className="mt-8 flex w-fit items-center gap-5 rounded-full bg-[#256CC5] px-7 py-4 font-semibold text-black transition-all duration-300 hover:gap-8 hover:bg-[#14879D]"
+                className="mt-8 flex w-fit items-center gap-5 rounded-full bg-[#008C95] px-7 py-4 font-semibold text-black transition-all duration-300 hover:gap-8 hover:bg-[#006B73]"
               >
                 Read the case study
                 <span>→</span>
