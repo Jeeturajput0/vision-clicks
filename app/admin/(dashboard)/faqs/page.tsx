@@ -215,54 +215,62 @@ export default function AdminFaqsPage() {
           <div className="grid place-items-center px-5 py-16">
             <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#008C95]" />
           </div>
+        ) : filteredFaqs.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="bg-[#F7FBFC] text-[11px] font-bold tracking-wide text-[#64748B] uppercase">
+                <tr>
+                  <th scope="col" className="px-5 py-3">#</th>
+                  <th scope="col" className="px-5 py-3">Question</th>
+                  <th scope="col" className="px-5 py-3">Answer</th>
+                  <th scope="col" className="px-5 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EEF8F9]">
+                {filteredFaqs.map((faq) => {
+                  const index = faqs.indexOf(faq);
+                  return (
+                    <tr key={`${index}-${faq.question}`} className="hover:bg-[#F7FBFC]">
+                      <td className="px-5 py-4 font-mono text-xs text-[#64748B]">
+                        {String(index + 1).padStart(2, "0")}
+                      </td>
+                      <th scope="row" className="max-w-xs px-5 py-4 align-top font-bold text-[#10243A]">
+                        {faq.question}
+                      </th>
+                      <td className="max-w-xl px-5 py-4 align-top text-xs leading-relaxed text-[#64748B]">
+                        {faq.answer}
+                      </td>
+                      <td className="px-5 py-4 align-top">
+                        <div className="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEdit(index)}
+                            className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B] hover:border-[#80D6D0] hover:text-[#008C95]"
+                            aria-label={`Edit ${faq.question}`}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteFaq(index)}
+                            className="grid h-9 w-9 place-items-center rounded-xl border border-red-100 text-red-500 hover:bg-red-50"
+                            aria-label={`Delete ${faq.question}`}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         ) : (
-          <div className="divide-y divide-[#EEF8F9]">
-            {filteredFaqs.map((faq) => {
-              const index = faqs.indexOf(faq);
-              return (
-                <div
-                  key={`${index}-${faq.question}`}
-                  className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-5"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-start gap-2">
-                      <span className="mt-0.5 rounded-full bg-[#EEF8F9] px-2 py-0.5 text-[10px] font-bold text-[#008C95]">
-                        {index + 1}
-                      </span>
-                      <h2 className="font-bold text-[#10243A]">{faq.question}</h2>
-                    </div>
-                    <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#64748B]">
-                      {faq.answer}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => openEdit(index)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B] hover:border-[#80D6D0] hover:text-[#008C95]"
-                      aria-label={`Edit ${faq.question}`}
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => deleteFaq(index)}
-                      className="grid h-9 w-9 place-items-center rounded-xl border border-red-100 text-red-500 hover:bg-red-50"
-                      aria-label={`Delete ${faq.question}`}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-            {filteredFaqs.length === 0 && (
-              <div className="px-5 py-14 text-center text-sm text-[#64748B]">
-                {faqs.length === 0
-                  ? "No FAQs yet. Click “Add FAQ” to create your first question."
-                  : "No FAQs found."}
-              </div>
-            )}
+          <div className="px-5 py-14 text-center text-sm text-[#64748B]">
+            {faqs.length === 0
+              ? "No FAQs yet. Click “Add FAQ” to create your first question."
+              : "No FAQs found."}
           </div>
         )}
       </div>

@@ -108,30 +108,57 @@ export default function AdminBlogsPage() {
         {error && <p role="alert" className="mx-5 mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
         {loading ? (
           <div className="grid place-items-center px-5 py-16"><div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#008C95]" /></div>
-        ) : (
-          <div className="divide-y divide-[#EEF8F9]">
-            {filtered.map((blog) => (
-              <div key={blog.slug} className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF8F9] text-[#008C95]"><Newspaper className="h-5 w-5" /></span>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-bold text-[#10243A]">{blog.title}</h3>
-                      <span className="rounded-full bg-[#EEF8F9] px-2.5 py-1 text-[10px] font-bold text-[#008C95]">{blog.category}</span>
-                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${blog.published ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{blog.published ? "Published" : "Draft"}</span>
-                    </div>
-                    <p className="mt-1 truncate text-xs text-[#64748B]">/blog/{blog.slug} · {blog.publishedAt} · {blog.author}</p>
-                  </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  {blog.published && <Link href={`/blog/${blog.slug}`} target="_blank" className="rounded-xl border border-[#D7EEF2] px-3.5 py-2 text-xs font-bold text-[#64748B] hover:bg-[#F4F9F9]">View</Link>}
-                  <Link href={`/admin/blogs/${blog.slug}/edit`} aria-label={`Edit ${blog.title}`} className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B] hover:border-[#80D6D0] hover:text-[#008C95]"><Pencil className="h-4 w-4" /></Link>
-                  <button type="button" onClick={() => deleteBlog(blog)} aria-label={`Delete ${blog.title}`} className="grid h-9 w-9 place-items-center rounded-xl border border-red-100 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
-                </div>
-              </div>
-            ))}
-            {filtered.length === 0 && <p className="px-5 py-14 text-center text-sm text-[#64748B]">{blogs.length ? "No blogs found." : "No blogs yet. Add the first post."}</p>}
+        ) : filtered.length > 0 ? (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-left text-sm">
+              <thead className="bg-[#F7FBFC] text-[11px] font-bold tracking-wide text-[#64748B] uppercase">
+                <tr>
+                  <th scope="col" className="px-5 py-3">Article</th>
+                  <th scope="col" className="px-5 py-3">Author</th>
+                  <th scope="col" className="px-5 py-3">Published</th>
+                  <th scope="col" className="px-5 py-3">Status</th>
+                  <th scope="col" className="px-5 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EEF8F9]">
+                {filtered.map((blog) => (
+                  <tr key={blog.slug} className="hover:bg-[#F7FBFC]">
+                    <th scope="row" className="max-w-sm px-5 py-4 font-bold text-[#10243A]">
+                      <span className="flex items-start gap-3">
+                        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#EEF8F9] text-[#008C95]">
+                          <Newspaper className="h-4 w-4" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block">{blog.title}</span>
+                          <span className="mt-1 block text-xs font-medium text-[#64748B]">
+                            {blog.category} · /blog/{blog.slug}
+                          </span>
+                        </span>
+                      </span>
+                    </th>
+                    <td className="px-5 py-4 text-[#64748B]">{blog.author}</td>
+                    <td className="px-5 py-4 text-[#64748B]">{blog.publishedAt}</td>
+                    <td className="px-5 py-4">
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${blog.published ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                        {blog.published ? "Published" : "Draft"}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4">
+                      <div className="flex justify-end gap-2">
+                        {blog.published && <Link href={`/blog/${blog.slug}`} target="_blank" className="rounded-xl border border-[#D7EEF2] px-3.5 py-2 text-xs font-bold text-[#64748B] hover:bg-[#F4F9F9]">View</Link>}
+                        <Link href={`/admin/blogs/${blog.slug}/edit`} aria-label={`Edit ${blog.title}`} className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B] hover:border-[#80D6D0] hover:text-[#008C95]"><Pencil className="h-4 w-4" /></Link>
+                        <button type="button" onClick={() => deleteBlog(blog)} aria-label={`Delete ${blog.title}`} className="grid h-9 w-9 place-items-center rounded-xl border border-red-100 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+        ) : (
+          <p className="px-5 py-14 text-center text-sm text-[#64748B]">
+            {blogs.length ? "No blogs found." : "No blogs yet. Add the first post."}
+          </p>
         )}
       </section>
     </div>

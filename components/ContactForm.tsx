@@ -7,7 +7,8 @@ import { services } from "@/data/services";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [email, setEmail] = useState("");
   const [service, setService] = useState(services[0].title);
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
@@ -24,7 +25,8 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
-          contact,
+          mobile,
+          email,
           interest: service,
           message,
         }),
@@ -89,7 +91,7 @@ export default function ContactForm() {
             </h2>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div>
+              <div className="sm:col-span-2">
                 <label htmlFor="cf-name" className="mb-1.5 block text-[13px] font-bold text-[#64748B]">
                   Your name *
                 </label>
@@ -104,14 +106,30 @@ export default function ContactForm() {
                 />
               </div>
               <div>
-                <label htmlFor="cf-contact" className="mb-1.5 block text-[13px] font-bold text-[#64748B]">
-                  Email or phone *
+                <label htmlFor="cf-mobile" className="mb-1.5 block text-[13px] font-bold text-[#64748B]">
+                  Mobile *
                 </label>
                 <input
-                  id="cf-contact"
+                  id="cf-mobile"
+                  type="tel"
                   required
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
+                  value={mobile}
+                  onChange={(e) => setMobile(e.target.value)}
+                  placeholder="+91 98765 43210"
+                  className={inputCls}
+                  autoComplete="tel"
+                />
+              </div>
+              <div>
+                <label htmlFor="cf-email" className="mb-1.5 block text-[13px] font-bold text-[#64748B]">
+                  Email *
+                </label>
+                <input
+                  id="cf-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="rahul@company.com"
                   className={inputCls}
                   autoComplete="email"

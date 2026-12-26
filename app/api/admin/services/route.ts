@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { getAdminPassword } from "@/lib/admin-auth";
+import { getAdminEmail, getAdminPassword } from "@/lib/admin-auth";
 import { isAdminRequestAuthorised } from "@/lib/admin-api";
 import { getAllServiceDetails, saveServiceDetails } from "@/lib/service-store";
 import { sanitizeRichText } from "@/lib/rich-text";
@@ -18,7 +18,7 @@ export async function GET() {
     }));
     return NextResponse.json({
       services,
-      configured: Boolean(getAdminPassword()),
+      configured: Boolean(getAdminEmail() && getAdminPassword()),
     });
   } catch (error) {
     console.error("Failed to load services:", error);

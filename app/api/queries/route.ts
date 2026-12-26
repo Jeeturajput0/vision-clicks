@@ -10,14 +10,27 @@ export async function POST(request: Request) {
   }
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  const contact = typeof body.contact === "string" ? body.contact.trim() : "";
+  const mobile = typeof body.mobile === "string" ? body.mobile.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const contact = `${email} | ${mobile}`;
   const interest =
     typeof body.interest === "string" ? body.interest.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (!name || !contact || name.length > 120 || contact.length > 180) {
+  if (
+    !name ||
+    name.length > 120 ||
+    !email ||
+    email.length > 180 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !mobile ||
+    mobile.length > 32 ||
+    contact.length > 220 ||
+    mobile.replace(/\D/g, "").length < 7 ||
+    mobile.replace(/\D/g, "").length > 15
+  ) {
     return NextResponse.json(
-      { error: "A valid name and contact detail are required" },
+      { error: "A valid name, mobile number, and email are required" },
       { status: 400 },
     );
   }

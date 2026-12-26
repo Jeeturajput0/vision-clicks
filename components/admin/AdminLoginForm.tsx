@@ -8,6 +8,7 @@ import { ArrowLeft, Layers3 } from "lucide-react";
 export default function AdminLoginForm() {
   const router = useRouter();
   const [configured, setConfigured] = useState<boolean | null>(null);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -28,7 +29,7 @@ export default function AdminLoginForm() {
       const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
       });
       const data = await response.json();
       if (!response.ok) {
@@ -36,7 +37,7 @@ export default function AdminLoginForm() {
         setSubmitting(false);
         return;
       }
-      router.replace("/admin/services");
+      router.replace("/admin");
       router.refresh();
     } catch {
       setLoginError("Unable to sign in. Please try again.");
@@ -69,13 +70,29 @@ export default function AdminLoginForm() {
         </p>
         {!configured ? (
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
-            Set <code className="font-bold">ADMIN_PASSWORD</code> in your
+            Set <code className="font-bold">ADMIN_EMAIL</code> and{" "}
+            <code className="font-bold">ADMIN_PASSWORD</code> in your
             environment or <code>.env.local</code>, then restart the app.
           </div>
         ) : (
           <form onSubmit={handleLogin} className="mt-6">
             <label
               className="text-sm font-bold text-[#344054]"
+              htmlFor="email"
+            >
+              Admin email
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 outline-none focus:border-[#008C95]"
+              required
+            />
+            <label
+              className="mt-4 block text-sm font-bold text-[#344054]"
               htmlFor="password"
             >
               Admin password
@@ -83,6 +100,7 @@ export default function AdminLoginForm() {
             <input
               id="password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 outline-none focus:border-[#008C95]"

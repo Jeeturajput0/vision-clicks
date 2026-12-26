@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, MailQuestion, Search, Trash2 } from "lucide-react";
+import { Check, Search, Trash2 } from "lucide-react";
 import { useAdminAuth } from "@/components/admin/AdminShell";
 
 type QueryItem = {
   id: string;
   name: string;
   contact: string;
+  email: string;
+  mobile: string;
   interest: string;
   message: string;
   status: "new" | "contacted";
@@ -59,7 +61,7 @@ export default function AdminQueriesPage() {
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
     return queries.filter((item) =>
-      [item.name, item.contact, item.interest, item.message]
+      [item.name, item.email, item.mobile, item.contact, item.interest, item.message]
         .some((value) => value.toLowerCase().includes(query)),
     );
   }, [queries, search]);
@@ -136,32 +138,75 @@ export default function AdminQueriesPage() {
         {loading ? (
           <div className="grid place-items-center px-5 py-16"><div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#008C95]" /></div>
         ) : filtered.length ? (
-          <div className="divide-y divide-[#EEF8F9]">
-            {filtered.map((item) => (
-              <article key={item.id} className="flex flex-col gap-4 px-4 py-5 sm:px-5">
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF8F9] text-[#008C95]"><MailQuestion className="h-5 w-5" /></span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-bold text-[#10243A]">{item.name}</h3>
-                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${item.status === "new" ? "bg-[#E5F7F5] text-[#006B73]" : "bg-emerald-50 text-emerald-700"}`}>{item.status === "new" ? "New" : "Contacted"}</span>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[1250px] text-left text-sm">
+              <thead className="bg-[#F7FBFC] text-[11px] font-bold tracking-wide text-[#64748B] uppercase">
+                <tr>
+                  <th scope="col" className="px-5 py-3">Name</th>
+                  <th scope="col" className="px-5 py-3">Email</th>
+                  <th scope="col" className="px-5 py-3">Mobile</th>
+                  <th scope="col" className="px-5 py-3">Interest</th>
+                  <th scope="col" className="px-5 py-3">Message</th>
+                  <th scope="col" className="px-5 py-3">Submitted</th>
+                  <th scope="col" className="px-5 py-3">Status</th>
+                  <th scope="col" className="px-5 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EEF8F9]">
+                {filtered.map((item) => (
+                  <tr key={item.id} className="hover:bg-[#F7FBFC]">
+                    <th scope="row" className="px-5 py-4 align-top font-bold text-[#10243A]">
+                      {item.name}
+                    </th>
+                    <td className="px-5 py-4 align-top text-xs">
+                      {item.email ? (
+                        <a href={`mailto:${item.email}`} className="font-semibold text-[#008C95] hover:underline">
+                          {item.email}
+                        </a>
+                      ) : item.contact.includes("@") ? (
+                        <a href={`mailto:${item.contact}`} className="font-semibold text-[#008C95] hover:underline">
+                          {item.contact}
+                        </a>
+                      ) : "—"}
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-4 align-top text-xs">
+                      {item.mobile ? (
+                        <a href={`tel:${item.mobile.replace(/[^\d+]/g, "")}`} className="font-semibold text-[#008C95] hover:underline">
+                          {item.mobile}
+                        </a>
+                      ) : !item.contact.includes("@") ? (
+                        <a href={`tel:${item.contact.replace(/[^\d+]/g, "")}`} className="font-semibold text-[#008C95] hover:underline">
+                          {item.contact}
+                        </a>
+                      ) : "—"}
+                    </td>
+                    <td className="px-5 py-4 align-top text-xs font-bold text-[#006B73]">
+                      {item.interest || "—"}
+                    </td>
+                    <td className="max-w-sm whitespace-pre-wrap px-5 py-4 align-top text-xs leading-relaxed text-[#64748B]">
+                      {item.message || "—"}
+                    </td>
+                    <td className="whitespace-nowrap px-5 py-4 align-top text-xs text-[#64748B]">
+                      {formatDate(item.createdAt)}
+                    </td>
+                    <td className="px-5 py-4 align-top">
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${item.status === "new" ? "bg-[#E5F7F5] text-[#006B73]" : "bg-emerald-50 text-emerald-700"}`}>
+                        {item.status === "new" ? "New" : "Contacted"}
+                      </span>
+                    </td>
+                    <td className="px-5 py-4 align-top">
+                      <div className="flex justify-end gap-2">
+                        <button type="button" onClick={() => updateStatus(item)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7EEF2] px-3 py-2 text-xs font-bold text-[#64748B] hover:bg-[#F4F9F9]">
+                          <Check className="h-3.5 w-3.5" />
+                          Mark {item.status === "new" ? "contacted" : "new"}
+                        </button>
+                        <button type="button" onClick={() => removeQuery(item)} aria-label={`Delete enquiry from ${item.name}`} className="grid h-9 w-9 place-items-center rounded-lg border border-red-100 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
                       </div>
-                      <a href={item.contact.includes("@") ? `mailto:${item.contact}` : `tel:${item.contact.replace(/[^\d+]/g, "")}`} className="mt-1 block text-sm font-semibold text-[#008C95] hover:underline">{item.contact}</a>
-                      <p className="mt-1 text-xs text-[#98A2B3]">{formatDate(item.createdAt)}</p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2 pl-[52px] sm:pl-0">
-                    <button type="button" onClick={() => updateStatus(item)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#D7EEF2] px-3 py-2 text-xs font-bold text-[#64748B] hover:bg-[#F4F9F9]">
-                      <Check className="h-3.5 w-3.5" /> Mark {item.status === "new" ? "contacted" : "new"}
-                    </button>
-                    <button type="button" onClick={() => removeQuery(item)} aria-label={`Delete enquiry from ${item.name}`} className="grid h-9 w-9 place-items-center rounded-lg border border-red-100 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
-                  </div>
-                </div>
-                {item.interest && <p className="ml-[52px] text-xs font-bold text-[#006B73]">Interest: {item.interest}</p>}
-                {item.message && <p className="ml-[52px] whitespace-pre-wrap rounded-xl bg-[#F7FBFC] px-4 py-3 text-sm leading-relaxed text-[#64748B]">{item.message}</p>}
-              </article>
-            ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         ) : (
           <div className="px-5 py-16 text-center text-sm text-[#64748B]">{queries.length ? "No matching enquiries." : "No enquiries yet. New website form submissions will appear here."}</div>

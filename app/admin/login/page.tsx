@@ -16,7 +16,7 @@ export default async function AdminLoginPage() {
   const session = cookieStore.get(adminSessionCookie)?.value;
 
   if (isValidAdminSession(session)) {
-    redirect("/admin/services");
+    redirect("/admin");
   }
 
   return <AdminLoginForm />;

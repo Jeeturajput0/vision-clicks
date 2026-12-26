@@ -4,30 +4,45 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 export const adminSessionCookie = "vision_clicks_admin";
 
+export function getAdminEmail() {
+  return process.env.ADMIN_EMAIL?.trim().toLowerCase() || "";
+}
+
 export function getAdminPassword() {
   return process.env.ADMIN_PASSWORD?.trim() || "";
 }
 
-export function isValidPassword(password: string) {
+export function isValidAdminCredentials(email: string, password: string) {
+  const configuredEmail = getAdminEmail();
   const configured = getAdminPassword();
-  if (!configured) return false;
+  if (!configuredEmail || !configured) return false;
 
-  const actual = createHash("sha256").update(password).digest();
+  const actualEmail = createHash("sha256")
+    .update(email.trim().toLowerCase())
+    .digest();
+  const expectedEmail = createHash("sha256").update(configuredEmail).digest();
+  const actualPassword = createHash("sha256").update(password).digest();
   const expected = createHash("sha256").update(configured).digest();
-  return timingSafeEqual(actual, expected);
+  return timingSafeEqual(actualEmail, expectedEmail) &&
+    timingSafeEqual(actualPassword, expected);
 }
 
-export function createAdminSession(password: string) {
+export function createAdminSession(email: string, password: string) {
   return createHash("sha256")
-    .update(`${password}:vision-clicks-admin-session`)
+    .update(
+      `${email.trim().toLowerCase()}:${password}:vision-clicks-admin-session`,
+    )
     .digest("hex");
 }
 
 export function isValidAdminSession(session?: string) {
+  const email = getAdminEmail();
   const configured = getAdminPassword();
-  if (!configured || !session) return false;
+  if (!email || !configured || !session) return false;
   return timingSafeEqual(
     createHash("sha256").update(session).digest(),
-    createHash("sha256").update(createAdminSession(configured)).digest()
+    createHash("sha256")
+      .update(createAdminSession(email, configured))
+      .digest(),
   );
 }

@@ -16,6 +16,8 @@ export async function getLeadQueries() {
     id: String(query._id),
     name: query.name,
     contact: query.contact,
+    email: query.email ?? "",
+    mobile: query.mobile ?? "",
     interest: query.interest,
     message: query.message,
     status: query.status,

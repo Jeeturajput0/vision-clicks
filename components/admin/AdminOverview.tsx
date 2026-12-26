@@ -125,16 +125,29 @@ export default function AdminOverview() {
           {loading ? (
             <div className="grid h-36 place-items-center"><LoaderCircle className="h-6 w-6 animate-spin text-[#008C95]" /></div>
           ) : recentQueries.length ? (
-            <div className="divide-y divide-[#EEF8F9]">
-              {recentQueries.map((query) => (
-                <div key={query.id} className="flex items-center justify-between gap-4 px-5 py-4">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-[#344054]">{query.name}</p>
-                    <p className="mt-1 truncate text-xs text-[#64748B]">{query.interest || "Project enquiry"}</p>
-                  </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${query.status === "new" ? "bg-[#E5F7F5] text-[#006B73]" : "bg-emerald-50 text-emerald-700"}`}>{query.status}</span>
-                </div>
-              ))}
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[420px] text-left text-sm">
+                <thead className="bg-[#F7FBFC] text-[10px] font-bold tracking-wide text-[#64748B] uppercase">
+                  <tr>
+                    <th scope="col" className="px-5 py-3">Name</th>
+                    <th scope="col" className="px-5 py-3">Interest</th>
+                    <th scope="col" className="px-5 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EEF8F9]">
+                  {recentQueries.map((query) => (
+                    <tr key={query.id}>
+                      <th scope="row" className="px-5 py-4 font-bold text-[#344054]">{query.name}</th>
+                      <td className="px-5 py-4 text-xs text-[#64748B]">{query.interest || "Project enquiry"}</td>
+                      <td className="px-5 py-4">
+                        <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${query.status === "new" ? "bg-[#E5F7F5] text-[#006B73]" : "bg-emerald-50 text-emerald-700"}`}>
+                          {query.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           ) : (
             <p className="px-5 py-12 text-center text-sm text-[#64748B]">New website enquiries will show here.</p>
