@@ -18,14 +18,14 @@ const logos = [
   "CloudNova",
 ];
 
-// Home page — clean paper narrative, ink + volt, no blue
+// Home page — clean paper narrative, ink + teal/royal blue accents
 export default function Home() {
   return (
     <>
       <Link
         href="/contact"
         aria-label="Get a quote"
-        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 items-center justify-center rounded-l-2xl border border-white/10 bg-[#2563EB] px-3 py-5 text-[13px] font-bold tracking-[0.08em] text-white shadow-[0_16px_40px_-14px_rgba(37,99,235,.75)] transition-colors hover:bg-[#101828] md:flex"
+        className="fixed top-1/2 right-0 z-40 hidden -translate-y-1/2 items-center justify-center rounded-l-2xl border border-white/10 bg-[#256CC5] px-3 py-5 text-[13px] font-bold tracking-[0.08em] text-white shadow-[0_16px_40px_-14px_rgba(37,99,235,.75)] transition-colors hover:bg-[#101828] md:flex"
       >
         <span
           className="whitespace-nowrap"

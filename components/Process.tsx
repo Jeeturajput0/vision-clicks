@@ -48,7 +48,7 @@ export default function Process() {
         />
         <div className="relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {/* connecting line */}
-          <div aria-hidden="true" className="absolute top-16 right-8 left-8 hidden h-px bg-gradient-to-r from-transparent via-[#2563EB]/40 to-transparent lg:block" />
+          <div aria-hidden="true" className="absolute top-16 right-8 left-8 hidden h-px bg-gradient-to-r from-transparent via-[#256CC5]/40 to-transparent lg:block" />
           {steps.map((s, i) => (
             <motion.div
               key={s.no}
@@ -56,13 +56,13 @@ export default function Process() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group relative rounded-3xl border border-[#DCE8FF] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#2563EB]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
+              className="group relative rounded-3xl border border-[#D7EEF2] bg-white p-7 shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)] transition-all hover:-translate-y-2 hover:border-[#256CC5]/30 hover:shadow-[0_28px_56px_-24px_rgb(198_241_53/0.15)]"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-4xl font-bold text-[#101828]/20 transition-colors group-hover:text-[#2563EB]">
+                <span className="font-display text-4xl font-bold text-[#101828]/20 transition-colors group-hover:text-[#256CC5]">
                   {s.no}
                 </span>
-                <span className="rounded-full bg-[#2563EB] px-3 py-1 font-mono text-[11px] font-bold text-white">
+                <span className="rounded-full bg-[#256CC5] px-3 py-1 font-mono text-[11px] font-bold text-white">
                   {s.time}
                 </span>
               </div>

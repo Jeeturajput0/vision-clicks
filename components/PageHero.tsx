@@ -18,10 +18,10 @@ type Props = {
 export default function PageHero({ eyebrow, title, highlight, description, crumb, trail = true }: Props) {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#F5F8FF] pt-32 pb-16 sm:pt-20 sm:pb-15">
+      <section className="relative overflow-hidden bg-[#F4F9F9] pt-32 pb-16 sm:pt-20 sm:pb-15">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="bg-grid-soft absolute inset-0" />
-          <div className="absolute -top-32 left-1/2 h-[22rem] w-[46rem] -translate-x-1/2 rounded-full bg-[#DCE8FF]/70 blur-[130px]" />
+          <div className="absolute -top-32 left-1/2 h-[22rem] w-[46rem] -translate-x-1/2 rounded-full bg-[#D7EEF2]/70 blur-[130px]" />
           <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white to-transparent" />
         </div>
 
@@ -52,7 +52,7 @@ export default function PageHero({ eyebrow, title, highlight, description, crumb
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-5 max-w-3xl"
           >
-            <p className="font-mono text-[11px] font-bold tracking-[0.24em] text-[#2563EB] uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.24em] text-[#256CC5] uppercase">
               {eyebrow}
             </p>
             <h1 className="font-display mt-5 text-4xl font-bold tracking-tight text-balance text-[#101828] sm:text-5xl lg:text-6xl">

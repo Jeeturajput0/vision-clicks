@@ -56,8 +56,8 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <section className="bg-white py-10 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
-          <div className="rounded-[28px] border border-[#DCE8FF] bg-[#F5F8FF] p-6 sm:p-8">
-            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#2563EB] uppercase">
+          <div className="rounded-[28px] border border-[#D7EEF2] bg-[#F4F9F9] p-6 sm:p-8">
+            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
               What we deliver
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#101828] sm:text-4xl">
@@ -74,7 +74,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   key={deliverable}
                   className="flex items-start gap-3 rounded-2xl border border-white bg-white p-4 text-sm font-bold text-[#344054] shadow-[0_12px_30px_-24px_rgba(16,24,40,.35)]"
                 >
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#2563EB] text-white">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#256CC5] text-white">
                     <Check className="h-3 w-3" />
                   </span>
                   {deliverable}
@@ -84,7 +84,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
 
           <div className="rounded-[28px] bg-[#101828] p-6 text-white sm:p-8">
-            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#93B4FF] uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#89C5CE] uppercase">
               Our approach
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold">
@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   key={highlight}
                   className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 font-mono text-xs font-bold text-[#93B4FF]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 font-mono text-xs font-bold text-[#89C5CE]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -111,7 +111,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
             <Link
               href="/contact"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3.5 text-sm font-bold transition hover:bg-white hover:text-[#101828]"
+              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#256CC5] px-5 py-3.5 text-sm font-bold transition hover:bg-white hover:text-[#101828]"
             >
               Discuss this service
               <ArrowUpRight className="h-4 w-4" />
@@ -121,9 +121,9 @@ export default async function ServiceDetailPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="bg-[#F5F8FF] py-10 sm:py-16">
+        <section className="bg-[#F4F9F9] py-10 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#2563EB] uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
               Related services
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold text-[#101828]">
@@ -134,13 +134,13 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Link
                   key={item.slug}
                   href={`/services/${item.slug}`}
-                  className="group rounded-2xl border border-[#DCE8FF] bg-white p-5 transition hover:-translate-y-1 hover:border-[#93B4FF] hover:shadow-soft"
+                  className="group rounded-2xl border border-[#D7EEF2] bg-white p-5 transition hover:-translate-y-1 hover:border-[#89C5CE] hover:shadow-soft"
                 >
                   <h3 className="font-bold text-[#101828]">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     {item.description}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#2563EB]">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#256CC5]">
                     View service
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>

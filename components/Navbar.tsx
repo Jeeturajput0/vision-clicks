@@ -76,8 +76,8 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
           className={cn(
             "glass mt-3 flex items-center justify-between gap-3 rounded-2xl border py-2.5 pr-2.5 pl-4 transition-all duration-300 sm:pl-5",
             scrolled
-              ? "border-[#DCE8FF] shadow-[0_18px_44px_-20px_rgb(0_0_0/0.8)]"
-              : "border-[#DCE8FF] shadow-[0_14px_36px_-22px_rgb(0_0_0/0.7)]"
+              ? "border-[#D7EEF2] shadow-[0_18px_44px_-20px_rgb(0_0_0/0.8)]"
+              : "border-[#D7EEF2] shadow-[0_14px_36px_-22px_rgb(0_0_0/0.7)]"
           )}
         >
         <Link
@@ -108,8 +108,8 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                       className={cn(
                         "inline-flex items-center gap-1 rounded-full px-4 py-2 text-[13.5px] font-semibold transition",
                         active
-                          ? "bg-[#2563EB] text-white shadow-sm"
-                          : "text-[#64748B] hover:bg-[#DCE8FF]/50 hover:text-[#101828]"
+                          ? "bg-[#256CC5] text-white shadow-sm"
+                          : "text-[#64748B] hover:bg-[#D7EEF2]/50 hover:text-[#101828]"
                       )}
                     >
                       {l.label}
@@ -117,27 +117,27 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                     </Link>
 
                     <div className="invisible pointer-events-none absolute left-1/2 top-full z-50 w-[min(920px,calc(100vw-32px))] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-                      <div className="grid max-h-[min(72vh,640px)] grid-cols-2 gap-2 overflow-y-auto rounded-2xl border border-[#DCE8FF] bg-white/95 p-3 shadow-[0_24px_70px_-24px_rgba(16,24,40,.35)] backdrop-blur-xl xl:grid-cols-4 xl:gap-3 xl:p-4">
+                      <div className="grid max-h-[min(72vh,640px)] grid-cols-2 gap-2 overflow-y-auto rounded-2xl border border-[#D7EEF2] bg-white/95 p-3 shadow-[0_24px_70px_-24px_rgba(16,24,40,.35)] backdrop-blur-xl xl:grid-cols-4 xl:gap-3 xl:p-4">
                         {serviceCategories.map((category, index) => (
                           <div
                             key={category.title}
-                            className="rounded-xl p-3 transition-colors hover:bg-[#F5F8FF]"
+                            className="rounded-xl p-3 transition-colors hover:bg-[#F4F9F9]"
                           >
                             <Link
                               href="/services#services"
-                              className="flex items-start gap-2 text-[12px] font-extrabold leading-snug text-[#101828] hover:text-[#2563EB]"
+                              className="flex items-start gap-2 text-[12px] font-extrabold leading-snug text-[#101828] hover:text-[#256CC5]"
                             >
-                              <span className="font-mono text-[10px] font-bold text-[#2563EB]">
+                              <span className="font-mono text-[10px] font-bold text-[#256CC5]">
                                 {String(index + 1).padStart(2, "0")}
                               </span>
                               {category.title}
                             </Link>
-                            <ul className="mt-2.5 space-y-1.5 border-l border-[#DCE8FF] pl-3">
+                            <ul className="mt-2.5 space-y-1.5 border-l border-[#D7EEF2] pl-3">
                               {category.items.map((item) => (
                                 <li key={item}>
                                   <Link
                                     href={`/services/${services.find((service) => service.title === item)?.slug ?? "custom-software-development"}`}
-                                    className="block text-[11px] leading-snug text-[#64748B] transition-colors hover:text-[#2563EB]"
+                                    className="block text-[11px] leading-snug text-[#64748B] transition-colors hover:text-[#256CC5]"
                                   >
                                     {item}
                                   </Link>
@@ -160,8 +160,8 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                     className={cn(
                       "rounded-full px-4 py-2 text-[13.5px] font-semibold transition",
                       active
-                        ? "bg-[#2563EB] text-white shadow-sm"
-                        : "text-[#64748B] hover:bg-[#DCE8FF]/50 hover:text-[#101828]"
+                        ? "bg-[#256CC5] text-white shadow-sm"
+                        : "text-[#64748B] hover:bg-[#D7EEF2]/50 hover:text-[#101828]"
                     )}
                   >
                     {l.label}
@@ -180,7 +180,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
             </Link>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_12px_28px_-12px_rgb(198_241_53/0.4)] transition hover:bg-[#101828]"
+              className="group inline-flex items-center gap-1.5 rounded-xl bg-[#256CC5] px-5 py-2.5 text-[13.5px] font-bold text-white shadow-[0_12px_28px_-12px_rgb(198_241_53/0.4)] transition hover:bg-[#101828]"
             >
               Start a project
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -193,7 +193,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-[#DCE8FF] bg-[#DCE8FF]/50 text-[#101828] lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-[#D7EEF2] bg-[#D7EEF2]/50 text-[#101828] lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -208,7 +208,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25 }}
-              className="glass mt-2 overflow-hidden rounded-2xl border border-[#DCE8FF] shadow-2xl lg:hidden"
+              className="glass mt-2 overflow-hidden rounded-2xl border border-[#D7EEF2] shadow-2xl lg:hidden"
             >
               <ul className="max-h-[calc(100dvh-7rem)] overflow-y-auto p-3">
                 {links.map((l, i) => {
@@ -229,8 +229,8 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                           className={cn(
                             "flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-semibold transition",
                             active
-                              ? "bg-[#2563EB] text-white"
-                              : "text-[#475467] hover:bg-[#DCE8FF]/60"
+                              ? "bg-[#256CC5] text-white"
+                              : "text-[#475467] hover:bg-[#D7EEF2]/60"
                           )}
                         >
                           Services
@@ -253,7 +253,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                               <Link
                                 href="/services#services"
                                 onClick={() => setOpen(false)}
-                                className="mx-3 mt-2 block rounded-lg bg-[#EAF1FF] px-3 py-2 text-xs font-bold text-[#2563EB]"
+                                className="mx-3 mt-2 block rounded-lg bg-[#EEF8F9] px-3 py-2 text-xs font-bold text-[#256CC5]"
                               >
                                 View all services
                               </Link>
@@ -274,7 +274,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                                       className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-xs font-bold text-[#101828]"
                                     >
                                       <span className="flex items-start gap-2">
-                                        <span className="font-mono text-[10px] text-[#2563EB]">
+                                        <span className="font-mono text-[10px] text-[#256CC5]">
                                           {String(index + 1).padStart(2, "0")}
                                         </span>
                                         {category.title}
@@ -293,14 +293,14 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                                           initial={{ height: 0, opacity: 0 }}
                                           animate={{ height: "auto", opacity: 1 }}
                                           exit={{ height: 0, opacity: 0 }}
-                                          className="overflow-hidden border-t border-[#DCE8FF] px-3 py-1"
+                                          className="overflow-hidden border-t border-[#D7EEF2] px-3 py-1"
                                         >
                                           {category.items.map((item) => (
                                             <li key={item}>
                                               <Link
                                                 href={`/services/${services.find((service) => service.title === item)?.slug ?? "custom-software-development"}`}
                                                 onClick={() => setOpen(false)}
-                                                className="block py-2 pl-4 text-[11px] leading-snug text-[#64748B] hover:text-[#2563EB]"
+                                                className="block py-2 pl-4 text-[11px] leading-snug text-[#64748B] hover:text-[#256CC5]"
                                               >
                                                 {item}
                                               </Link>
@@ -333,8 +333,8 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                         className={cn(
                           "flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold transition",
                           active
-                            ? "bg-[#2563EB] text-white"
-                            : "text-[#475467] hover:bg-[#DCE8FF]/60"
+                            ? "bg-[#256CC5] text-white"
+                            : "text-[#475467] hover:bg-[#D7EEF2]/60"
                         )}
                       >
                         {l.label}
@@ -347,7 +347,7 @@ export default function Navbar({ services }: { services: ServiceDetail[] }) {
                   <Link
                     href="/contact"
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-bold text-white"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-[#256CC5] px-4 py-3 text-sm font-bold text-white"
                   >
                     Start a project <ArrowUpRight className="h-4 w-4" />
                   </Link>

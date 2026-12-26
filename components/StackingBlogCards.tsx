@@ -66,12 +66,12 @@ export default function StackingBlogCards() {
 
       {/* Section Heading */}
       <div className="mx-auto mb-16 max-w-7xl text-center text-white">
-        <span className="text-sm uppercase tracking-[5px] text-blue-500">
+        <span className="text-sm uppercase tracking-[5px] text-[#256CC5]">
           Our Latest Projects
         </span>
 
         <h2 className="mt-5 text-4xl font-black md:text-6xl">
-          Selected <span className="text-blue-500">Works.</span>
+          Selected <span className="text-[#256CC5]">Works.</span>
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl text-gray-400">
@@ -99,7 +99,7 @@ export default function StackingBlogCards() {
 
               <div className="mb-9 flex items-center gap-3 text-xs font-medium tracking-widest text-gray-700">
                 <span>{blog.number}</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-blue-500" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#256CC5]" />
                 <span>{blog.category}</span>
               </div>
 
@@ -121,7 +121,7 @@ export default function StackingBlogCards() {
               </div>
 
               <p className="mt-4 text-base font-medium leading-relaxed text-gray-900">
-                "{blog.review}"
+                &quot;{blog.review}&quot;
               </p>
 
               <span className="mt-4 text-[11px] tracking-widest text-gray-600">
@@ -130,7 +130,7 @@ export default function StackingBlogCards() {
 
               <a
                 href="#contact"
-                className="mt-8 flex w-fit items-center gap-5 rounded-full bg-blue-500 px-7 py-4 font-semibold text-black transition-all duration-300 hover:gap-8 hover:bg-blue-600"
+                className="mt-8 flex w-fit items-center gap-5 rounded-full bg-[#256CC5] px-7 py-4 font-semibold text-black transition-all duration-300 hover:gap-8 hover:bg-[#14879D]"
               >
                 Read the case study
                 <span>→</span>

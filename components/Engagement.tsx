@@ -59,21 +59,21 @@ export default function Engagement() {
               className={cn(
                 "relative flex flex-col rounded-[1.75rem] p-8",
                 p.featured
-                  ? "noise overflow-hidden bg-[#2563EB] text-white shadow-[0_32px_70px_-24px_rgb(198_241_53/0.25)]"
-                  : "border border-[#DCE8FF] bg-white text-[#101828] shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]"
+                  ? "noise overflow-hidden bg-[#256CC5] text-white shadow-[0_32px_70px_-24px_rgb(198_241_53/0.25)]"
+                  : "border border-[#D7EEF2] bg-white text-[#101828] shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]"
               )}
             >
               {p.featured && (
                 <>
                   <div aria-hidden="true" className="absolute -top-20 -right-20 h-56 w-56 rounded-full bg-black/10 blur-[80px]" />
                   <div aria-hidden="true" className="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-white/20 blur-[80px]" />
-                  <span className="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-black text-[#2563EB]">
+                  <span className="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-black text-[#256CC5]">
                     <Sparkles className="h-3 w-3" /> {p.tag}
                   </span>
                 </>
               )}
               {!p.featured && (
-                <span className="absolute top-5 right-5 rounded-full border border-[#DCE8FF] bg-[#DCE8FF]/50 px-3 py-1 text-[11px] font-bold text-[#64748B]">
+                <span className="absolute top-5 right-5 rounded-full border border-[#D7EEF2] bg-[#D7EEF2]/50 px-3 py-1 text-[11px] font-bold text-[#64748B]">
                   {p.tag}
                 </span>
               )}
@@ -89,7 +89,7 @@ export default function Engagement() {
               <ul className="mt-6 flex-1 space-y-3">
                 {p.features.map((f) => (
                   <li key={f} className={cn("flex items-center gap-2.5 text-sm font-medium", p.featured ? "text-white/80" : "text-[#64748B]")}>
-                    <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-full", p.featured ? "bg-white text-[#2563EB]" : "bg-[#DCE8FF] text-[#1E40AF]")}>
+                    <span className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-full", p.featured ? "bg-white text-[#256CC5]" : "bg-[#D7EEF2] text-[#0E6F67]")}>
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
                     {f}
@@ -101,8 +101,8 @@ export default function Engagement() {
                 className={cn(
                   "group mt-7 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold transition",
                   p.featured
-                    ? "bg-white text-[#2563EB] hover:bg-[#101828] hover:text-white"
-                    : "bg-[#2563EB] text-white hover:bg-[#101828]"
+                    ? "bg-white text-[#256CC5] hover:bg-[#101828] hover:text-white"
+                    : "bg-[#256CC5] text-white hover:bg-[#101828]"
                 )}
               >
                 {p.cta}

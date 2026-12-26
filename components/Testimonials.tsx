@@ -65,7 +65,7 @@ function Stars({ rating }: { rating: number }) {
           key={i}
           className={
             i < Math.round(rating)
-              ? "h-3.5 w-3.5 fill-[#2563EB] text-[#5B8DEF]"
+              ? "h-3.5 w-3.5 fill-[#256CC5] text-[#58AAB5]"
               : "h-3.5 w-3.5 fill-neutral-200 text-neutral-200"
           }
           aria-hidden="true"
@@ -80,12 +80,12 @@ function Stars({ rating }: { rating: number }) {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <article className="flex h-[210px] w-[300px] shrink-0 flex-col rounded-3xl border border-[#DCE8FF] bg-white p-5 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#2563EB] sm:w-[380px]">
+    <article className="flex h-[210px] w-[300px] shrink-0 flex-col rounded-3xl border border-[#D7EEF2] bg-white p-5 shadow-[0_18px_40px_-30px_rgb(0_0_0/0.3)] transition-colors duration-300 hover:border-[#256CC5] sm:w-[380px]">
       <div className="flex items-center justify-between gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#2563EB]">
+        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#256CC5]">
           <Quote className="h-4 w-4 text-white" aria-hidden="true" />
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8FF] bg-[#F5F8FF] px-3 py-1 text-[11px] font-bold text-[#344054]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D7EEF2] bg-[#F4F9F9] px-3 py-1 text-[11px] font-bold text-[#344054]">
           <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
           {review.company}
         </span>
@@ -102,7 +102,7 @@ function ReviewCard({ review }: { review: Review }) {
       <div className="mt-1 flex items-center gap-2.5 ">
         <span
           aria-hidden="true"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#101828] text-[12px] font-black text-[#93B4FF]"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#101828] text-[12px] font-black text-[#89C5CE]"
         >
           {review.initials}
         </span>

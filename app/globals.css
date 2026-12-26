@@ -1,67 +1,163 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   VISIONCLICKS — PREMIUM DESIGN SYSTEM
+   Tailwind CSS v4
+   Theme: Teal + Ocean Blue + White
+========================================= */
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif,
+    system-ui, sans-serif;
+
   --font-accent: "Instrument Serif", ui-serif, Georgia, serif;
 
-  /* Brand blue system */
-  --color-brand-50: #eff5ff;
-  --color-brand-100: #dce8ff;
-  --color-brand-200: #c7dbff;
-  --color-brand-300: #93b4ff;
-  --color-brand-400: #5b8def;
-  --color-brand-500: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #1e3a8a;
-  --color-brand-900: #101828;
+  /* =========================================
+     PRIMARY BRAND — TEAL
+  ========================================= */
 
-  /* Surfaces / text */
-  --color-navy-950: #0b1220;
-  --color-navy-900: #101828;
-  --color-navy-800: #1d2939;
-  --color-navy-700: #344054;
+  --color-brand-50: #effafb;
+  --color-brand-100: #d9f3f2;
+  --color-brand-200: #b5e8e5;
+  --color-brand-300: #80d6d0;
+  --color-brand-400: #35bcb5;
+  --color-brand-500: #008c95;
+  --color-brand-600: #007982;
+  --color-brand-700: #006b73;
+  --color-brand-800: #07545d;
+  --color-brand-900: #10243a;
 
-  /* Accent alias */
-  --color-gold-300: #93b4ff;
-  --color-gold-400: #5b8def;
-  --color-gold-500: #2563eb;
-  --color-gold-600: #1d4ed8;
+  /* =========================================
+     OCEAN BLUE
+  ========================================= */
 
-  /* Ink aliases */
-  --color-ink-950: #101828;
-  --color-ink-900: #1d2939;
-  --color-ink-800: #344054;
-  --color-ink-700: #475467;
-  --color-ink-600: #64748b;
-  --color-ink-500: #98a2b3;
+  --color-ocean-50: #eff7ff;
+  --color-ocean-100: #dceeff;
+  --color-ocean-200: #b9ddff;
+  --color-ocean-300: #85c2f5;
+  --color-ocean-400: #4a9ee5;
+  --color-ocean-500: #1676c5;
+  --color-ocean-600: #1264a8;
+  --color-ocean-700: #10528a;
+  --color-ocean-800: #103f68;
+  --color-ocean-900: #10243a;
 
-  /* Volt aliases */
-  --color-volt-200: #dce8ff;
-  --color-volt-300: #93b4ff;
-  --color-volt-400: #5b8def;
-  --color-volt-500: #2563eb;
+  /* =========================================
+     AQUA / CYAN ACCENT
+  ========================================= */
 
-  --color-cream: #f5f8ff;
+  --color-aqua-50: #effdfb;
+  --color-aqua-100: #d5faf5;
+  --color-aqua-200: #aaf1e8;
+  --color-aqua-300: #72e3d7;
+  --color-aqua-400: #36cfc2;
+  --color-aqua-500: #16b8b0;
+  --color-aqua-600: #0d9994;
+  --color-aqua-700: #0b7776;
 
-  --shadow-soft: 0 20px 45px -22px rgb(16 24 40 / 0.18);
-  --shadow-card: 0 12px 32px -14px rgb(16 24 40 / 0.12);
+  /* =========================================
+     NAVY — DARK SECTIONS
+  ========================================= */
+
+  --color-navy-950: #0b1f33;
+  --color-navy-900: #10243a;
+  --color-navy-800: #1c3449;
+  --color-navy-700: #36566a;
+
+  /* =========================================
+     INK — TYPOGRAPHY
+  ========================================= */
+
+  --color-ink-950: #10243a;
+  --color-ink-900: #1d3549;
+  --color-ink-800: #344b5e;
+  --color-ink-700: #536779;
+  --color-ink-600: #64798a;
+  --color-ink-500: #8497a5;
+  --color-ink-400: #a7b7c1;
+  --color-ink-300: #c8d5dc;
+
+  /* =========================================
+     LEGACY GOLD ALIASES
+     Kept for existing components
+  ========================================= */
+
+  --color-gold-300: #80d6d0;
+  --color-gold-400: #35bcb5;
+  --color-gold-500: #008c95;
+  --color-gold-600: #006b73;
+
+  /* =========================================
+     LEGACY VOLT ALIASES
+  ========================================= */
+
+  --color-volt-200: #d9f3f2;
+  --color-volt-300: #80d6d0;
+  --color-volt-400: #35bcb5;
+  --color-volt-500: #1676c5;
+
+  /* =========================================
+     SURFACES
+  ========================================= */
+
+  --color-cream: #f7fbfc;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f9fa;
+  --color-surface-mint: #e5f7f5;
+  --color-border: #dce9ed;
+  --color-border-strong: #bfd5dc;
+
+  /* =========================================
+     SHADOWS
+  ========================================= */
+
+  --shadow-soft: 0 20px 45px -22px rgb(16 36 58 / 0.16);
+
+  --shadow-card: 0 12px 32px -14px rgb(16 36 58 / 0.12);
+
+  --shadow-card-hover: 0 24px 55px -20px rgb(0 140 149 / 0.20);
+
+  --shadow-brand: 0 12px 30px -12px rgb(0 140 149 / 0.35);
+
+  --shadow-glow: 0 0 45px rgb(22 184 176 / 0.20);
+
+  /* =========================================
+     ANIMATIONS
+  ========================================= */
 
   --animate-float: float 7s ease-in-out infinite;
+
   --animate-float-slow: float 10s ease-in-out infinite;
+
   --animate-marquee: marquee 30s linear infinite;
+
   --animate-marquee-slow: marquee 45s linear infinite;
+
   --animate-marquee-reverse: marquee-reverse 45s linear infinite;
+
   --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  --animate-rotating-brand-ring: rotating-brand-ring 8s linear infinite;
+
+  --animate-rotating-brand-name: rotating-brand-name 5s ease-in-out infinite alternate;
+
+  --animate-rotating-brand-sub: rotating-brand-sub 5s ease-in-out infinite alternate;
 }
 
+/* =========================================
+   KEYFRAMES
+========================================= */
+
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+  0%, 100% {
+    transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
@@ -71,6 +167,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -80,6 +177,7 @@
   from {
     transform: translateX(-50%);
   }
+
   to {
     transform: translateX(0);
   }
@@ -87,34 +185,96 @@
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgb(35 116 185 / 0.55);
+    box-shadow: 0 0 0 0 rgb(0 140 149 / 0.45);
   }
+
   70% {
-    box-shadow: 0 0 0 12px rgb(35 116 185 / 0);
+    box-shadow: 0 0 0 12px rgb(0 140 149 / 0);
   }
+
   100% {
-    box-shadow: 0 0 0 0 rgb(35 116 185 / 0);
+    box-shadow: 0 0 0 0 rgb(0 140 149 / 0);
   }
 }
+
+@keyframes rotating-brand-ring {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes rotating-brand-name {
+  from {
+    transform: translateX(14px);
+  }
+
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes rotating-brand-sub {
+  from {
+    transform: translateX(-14px);
+  }
+
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* =========================================
+   GLOBAL BASE
+========================================= */
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: #f5f8ff;
-  color: #101828;
+  background: #f7fbfc;
+  color: #10243a;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+
+::selection {
+  background: #008c95;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #008c95;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
 
 .font-display {
   font-family: var(--font-display);
 }
 
-/* Instrument Serif italic — the editorial accent */
 .font-accent {
   font-family: var(--font-accent);
   font-style: italic;
@@ -122,23 +282,109 @@ body {
   letter-spacing: -0.01em;
 }
 
-/* Gradient text — blue accent */
+/* Primary gradient text */
+
 .text-gradient {
-  background: linear-gradient(92deg, #2563eb 10%, #1d4ed8 100%);
+  background: linear-gradient(
+    100deg,
+    #006b73 0%,
+    #008c95 50%,
+    #1676c5 100%
+  );
+
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Gradient text — dark backgrounds: white into lime */
+/* Alternate blue gradient */
+
+.text-gradient-blue {
+  background: linear-gradient(
+    100deg,
+    #1676c5,
+    #008c95
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light gradient for dark backgrounds */
+
 .text-gradient-light {
-  background: linear-gradient(92deg, #ffffff 15%, #c6f135 90%);
+  background: linear-gradient(
+    100deg,
+    #ffffff 10%,
+    #d9f3f2 60%,
+    #80d6d0 100%
+  );
+
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glass cards */
+/* =========================================
+   BRAND GRADIENTS
+========================================= */
+
+.bg-brand-gradient {
+  background: linear-gradient(
+    110deg,
+    #006b73 0%,
+    #008c95 50%,
+    #16b8b0 100%
+  );
+}
+
+.bg-ocean-gradient {
+  background: linear-gradient(
+    120deg,
+    #10243a 0%,
+    #10528a 55%,
+    #1676c5 100%
+  );
+}
+
+.bg-soft-gradient {
+  background: linear-gradient(
+    135deg,
+    #f7fbfc 0%,
+    #e5f7f5 50%,
+    #eff7ff 100%
+  );
+}
+
+.bg-dark-gradient {
+  background: linear-gradient(
+    135deg,
+    #0b1f33 0%,
+    #10243a 55%,
+    #07545d 100%
+  );
+}
+
+.bg-glow-gradient {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgb(22 184 176 / 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgb(22 118 197 / 0.12),
+      transparent 35%
+    ),
+    #f7fbfc;
+}
+
+/* =========================================
+   GLASSMORPHISM
+========================================= */
+
 .glass {
   background: rgb(255 255 255 / 0.78);
   backdrop-filter: blur(18px);
@@ -151,90 +397,253 @@ body {
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* Light grid pattern */
+.glass-brand {
+  background: rgb(0 140 149 / 0.08);
+  border: 1px solid rgb(0 140 149 / 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-navy {
+  background: rgb(16 36 58 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* =========================================
+   BACKGROUND PATTERNS
+========================================= */
+
+/* Soft grid */
+
 .bg-grid-soft {
   background-image:
-    linear-gradient(to right, rgb(37 99 235 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(37 99 235 / 0.06) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      rgb(0 140 149 / 0.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(0 140 149 / 0.07) 1px,
+      transparent 1px
+    );
+
   background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, black 55%, transparent 100%);
+
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 20%,
+    black 55%,
+    transparent 100%
+  );
 }
 
-/* Dark grid pattern for ink sections */
+/* Dark grid */
+
 .bg-grid-dark {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.06) 1px,
+      transparent 1px
+    );
+
   background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 0%, black 60%, transparent 100%);
+
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 0%,
+    black 60%,
+    transparent 100%
+  );
 }
 
-/* Fine dotted texture */
+/* Dotted texture */
+
 .bg-dots {
-  background-image: radial-gradient(rgb(16 52 108 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgb(0 140 149 / 0.14) 1px,
+    transparent 1px
+  );
+
   background-size: 22px 22px;
 }
 
 .bg-dots-light {
-  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.14) 1px,
+    transparent 1px
+  );
+
   background-size: 22px 22px;
 }
 
-/* Film-grain noise overlay (SVG turbulence, no assets needed) */
+/* =========================================
+   NOISE TEXTURE
+========================================= */
+
+.noise {
+  position: relative;
+  isolation: isolate;
+}
+
 .noise::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 1;
   opacity: 0.05;
+
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Hairline ring for dark cards */
+/* =========================================
+   CARDS & BORDERS
+========================================= */
+
 .ring-line {
   border: 1px solid rgb(255 255 255 / 0.1);
 }
 
-/* Subtle top highlight on dark cards */
 .card-highlight {
   box-shadow:
     inset 0 1px 0 0 rgb(255 255 255 / 0.12),
-    0 24px 60px -28px rgb(0 0 0 / 0.7);
+    0 24px 60px -28px rgb(0 0 0 / 0.35);
 }
 
-/* Giant footer wordmark */
+.card-hover {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 24px 55px -20px
+    rgb(0 140 149 / 0.20);
+
+  border-color: rgb(0 140 149 / 0.25);
+}
+
+.border-gradient {
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(120deg, #008c95, #1676c5) border-box;
+}
+
+/* =========================================
+   BRAND DECORATIONS
+========================================= */
+
 .wordmark-giant {
-  -webkit-text-stroke: 1px rgb(16 24 40 / 0.12);
+  -webkit-text-stroke: 1px rgb(16 36 58 / 0.12);
   color: transparent;
   line-height: 0.9;
   user-select: none;
 }
 
-::selection {
-  background: #2563eb;
-  color: #ffffff;
+.brand-glow {
+  box-shadow:
+    0 0 25px rgb(0 140 149 / 0.15),
+    0 0 60px rgb(22 184 176 / 0.10);
 }
 
-:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 3px;
-  border-radius: 6px;
+.brand-underline {
+  position: relative;
+  display: inline-block;
 }
 
-/* Thin custom scrollbar for horizontal strips */
+.brand-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #008c95,
+    #16b8b0,
+    #1676c5
+  );
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR
+========================================= */
+
+.slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 140 149 / 0.4) transparent;
+}
+
 .slim-scroll::-webkit-scrollbar {
   height: 6px;
+  width: 6px;
 }
+
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .slim-scroll::-webkit-scrollbar-thumb {
-  background: rgb(35 116 185 / 0.35);
+  background: rgb(0 140 149 / 0.35);
   border-radius: 999px;
 }
 
-/* Respect users who prefer reduced motion */
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: #008c95;
+}
+
+/* =========================================
+   ANIMATION UTILITIES
+========================================= */
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animate-delay-800 {
+  animation-delay: 800ms;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .animate-marquee,
   .animate-marquee-slow,
   .animate-marquee-reverse {
-    animation: none;
+    animation: none !important;
   }
 }

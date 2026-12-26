@@ -43,14 +43,14 @@ function MarqueeRow({
                   <span
                     className={
                       accent
-                        ? "font-accent px-4 text-3xl text-[#2563EB] sm:px-6 sm:text-4xl md:text-5xl lg:text-6xl"
+                        ? "font-accent px-4 text-3xl text-[#256CC5] sm:px-6 sm:text-4xl md:text-5xl lg:text-6xl"
                         : "font-display px-4 text-2xl font-bold uppercase tracking-tight text-[#101828] sm:px-6 sm:text-3xl md:text-4xl lg:text-5xl"
                     }
                   >
                     {name}
                   </span>
 
-                  <span className="text-xs text-[#2563EB] sm:text-sm" aria-hidden>
+                  <span className="text-xs text-[#256CC5] sm:text-sm" aria-hidden>
                     ✦
                   </span>
                 </span>
@@ -67,7 +67,7 @@ export default function Technologies() {
   return (
     <section
       aria-label="Technologies we master"
-      className="relative overflow-hidden bg-[#F5F8FF] py-16 sm:py-20"
+      className="relative overflow-hidden bg-[#F4F9F9] py-16 sm:py-20"
     >
       {/* Fine grid backdrop */}
       <div
@@ -83,11 +83,11 @@ export default function Technologies() {
       {/* Large faded orbital circles */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-[#DCE8FF]"
+        className="pointer-events-none absolute -left-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full border border-[#D7EEF2]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-32 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full border border-[#DCE8FF]"
+        className="pointer-events-none absolute -right-32 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full border border-[#D7EEF2]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

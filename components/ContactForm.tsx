@@ -23,10 +23,10 @@ export default function ContactForm() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-[#DCE8FF] bg-[#DCE8FF]/50 px-4 py-3 text-sm font-medium text-[#101828] placeholder:font-normal placeholder:text-[#94A3B8] transition outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20";
+    "w-full rounded-xl border border-[#D7EEF2] bg-[#D7EEF2]/50 px-4 py-3 text-sm font-medium text-[#101828] placeholder:font-normal placeholder:text-[#94A3B8] transition outline-none focus:border-[#256CC5] focus:ring-2 focus:ring-[#256CC5]/20";
 
   return (
-    <div className="relative overflow-hidden rounded-[1.75rem] border border-[#DCE8FF] bg-white p-7 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.8)] sm:p-9">
+    <div className="relative overflow-hidden rounded-[1.75rem] border border-[#D7EEF2] bg-white p-7 shadow-[0_24px_60px_-28px_rgb(0_0_0/0.8)] sm:p-9">
       <AnimatePresence mode="wait">
         {sent ? (
           <motion.div
@@ -49,7 +49,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="mt-6 rounded-xl border border-[#DCE8FF] px-5 py-2.5 text-sm font-bold text-[#475467] transition hover:bg-[#DCE8FF]/50"
+              className="mt-6 rounded-xl border border-[#D7EEF2] px-5 py-2.5 text-sm font-bold text-[#475467] transition hover:bg-[#D7EEF2]/50"
             >
               Send another enquiry
             </button>
@@ -62,7 +62,7 @@ export default function ContactForm() {
             exit={{ opacity: 0, scale: 0.98 }}
             onSubmit={handleSubmit}
           >
-            <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#2563EB] uppercase">
+            <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#256CC5] uppercase">
               Free quote in 24 hours
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold text-[#101828] sm:text-3xl">
@@ -136,7 +136,7 @@ export default function ContactForm() {
 
             <button
               type="submit"
-              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#101828]"
+              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#256CC5] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#101828]"
             >
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5" />
               Send enquiry — get free quote

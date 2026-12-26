@@ -1,343 +1,207 @@
 
 "use client";
-
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
 
-// Small blue square
-function Square({ className = "" }: { className?: string }) {
-  return (
-    <span
-      className={`h-2 w-2 shrink-0 rounded-[2px] bg-[#2563EB] ${className}`}
-    />
-  );
-}
 
-// Auto sliding layered image card
-function PhotoCard({
-  images,
-  alt,
-  badge,
-  title,
-  caption,
-  className = "",
-  preload = false,
-}: {
-  images: string[];
-  alt: string;
-  badge: string;
-  title: string;
-  caption: string;
-  className?: string;
-  preload?: boolean;
-}) {
-  const [activeIndex, setActiveIndex] = useState(0);
+import {
+  ArrowUpRight,
+  Code2,
+  Smartphone,
+  Palette,
+  Bot,
+  CloudCogIcon,
+  DatabaseCheck,
+  Sparkles,
+  CheckCircle2,
+} from "lucide-react";
 
-  useEffect(() => {
-    if (images.length <= 1) return;
+const services = [
+  {
+    title: "Web Development",
+    desc: "Modern websites & web apps",
+    icon: Code2,
+    className: "top-0 left-4",
+    delay: 0,
+  },
+  {
+    title: "UI/UX Design",
+    desc: "Beautiful digital experiences",
+    icon: Palette,
+    className: "top-28 right-0",
+    delay: 0.5,
+  },
+  {
+    title: "Mobile Apps",
+    desc: "iOS & Android applications",
+    icon: Smartphone,
+    className: "top-56 left-0",
+    delay: 1,
+  },
+  {
+    title: "AI Solutions",
+    desc: "Smart automation & AI",
+    icon: Bot,
+    className: "bottom-0 right-4",
+    delay: 1.5,
+  },
+];
 
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % images.length);
-    }, 3500);
-
-    return () => clearInterval(timer);
-  }, [images.length]);
-
-  return (
-    <div className={`relative isolate pb-2 pr-3 ${className}`}>
-
-      {/* Background stacked card layers */}
-      <div className="absolute inset-y-2 right-0 w-[97%] rounded-2xl border border-[#DCE8FF] bg-white shadow-md" />
-
-      <div className="absolute inset-y-1 right-1.5 w-[98%] rounded-2xl border border-[#DCE8FF] bg-white" />
-
-      {/* Main card */}
-      <article className="relative overflow-hidden rounded-2xl border border-[#DCE8FF] bg-white shadow-[0_24px_50px_-25px_rgba(16,24,40,0.35)]">
-
-        {/* Image section */}
-        <div className="relative h-40 overflow-hidden sm:h-44">
-
-          {/* Sliding image */}
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={activeIndex}
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{
-                duration: 0.8,
-                ease: [0.76, 0, 0.24, 1],
-              }}
-              className="absolute inset-0"
-            >
-              <Image
-                src={images[activeIndex]}
-                alt={alt}
-                fill
-                sizes="(max-width: 1024px) 50vw, 280px"
-                preload={preload && activeIndex === 0}
-                unoptimized
-                className="object-cover"
-              />
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Image gradient */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#101828]/75 via-[#101828]/10 to-transparent"
-          />
-
-          {/* Category badge */}
-          <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-md bg-[#101828]/80 px-2 py-1 text-[10px] font-bold text-white backdrop-blur">
-            <Square />
-            {badge}
-          </span>
-
-          {/* Image title */}
-          <h3 className="absolute bottom-3 left-3 z-10 max-w-[90%] font-display text-lg font-bold leading-tight text-white sm:text-xl">
-            {title}
-          </h3>
-
-          {/* Slider indicators */}
-          <div className="absolute right-3 top-3 z-10 flex gap-1">
-            {images.map((_, index) => (
-              <span
-                key={index}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeIndex === index
-                    ? "w-5 bg-white"
-                    : "w-1.5 bg-white/50"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* White caption area */}
-        <div className="flex min-h-[76px] items-center bg-white p-4">
-          <p className="text-xs font-semibold leading-snug text-[#101828] sm:text-sm">
-            {caption}
-          </p>
-        </div>
-      </article>
-    </div>
-  );
-}
-
-// Dark information card
-function DarkCard({
-  kicker,
-  title,
-  rows,
-  footer,
-  className = "",
-}: {
-  kicker: string;
-  title: string;
-  rows: { label: string; value: string }[];
-  footer: string;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`rounded-2xl bg-[#101828] p-4 text-white shadow-[0_24px_50px_-28px_rgb(16_24_40/0.7)] sm:p-5 ${className}`}
-    >
-      <p className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-white/70 sm:text-[10px]">
-        <Square />
-        {kicker}
-      </p>
-
-      <h3 className="mt-3 font-display text-base font-bold leading-tight sm:text-xl">
-        {title}
-      </h3>
-
-      <dl className="mt-4 space-y-2.5 border-t border-white/10 pt-3 text-[10px] sm:text-xs">
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            className="flex items-center justify-between gap-2"
-          >
-            <dt className="text-white/55">{row.label}</dt>
-
-            <dd className="flex items-center gap-1 font-bold text-white">
-              <Check className="h-3 w-3 shrink-0 text-[#93B4FF]" />
-              {row.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <p className="mt-4 flex items-center gap-1.5 border-t border-white/10 pt-3 text-[10px] font-medium text-white/70 sm:text-xs">
-        <Check className="h-3 w-3 shrink-0 text-[#93B4FF]" />
-        {footer}
-      </p>
-    </div>
-  );
-}
-
-// Main Hero Section
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-[#F5F8FF] pt-32 pb-16 sm:pt-36 lg:pt-28 lg:pb-20"
-    >
-      {/* Fine grid backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(16,24,40,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,24,40,0.05) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage:
-            "linear-gradient(to bottom, black 0%, black 78%, transparent 100%)",
-        }}
-      />
+    <section className="relative isolate overflow-hidden bg-[#F7FBFC]">
+      {/* Background */}
+      <div className="absolute inset-0 bg-grid-soft opacity-40" />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#B5E8E5]/40 blur-[110px]" />
 
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+      <div className="relative mx-auto grid min-h-[650px] max-w-[1440px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-16 lg:pb-10 lg:pt-28">
 
-          {/* LEFT SIDE */}
-          <div>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="font-display text-[2.6rem] font-bold leading-[0.98] tracking-[-0.035em] text-[#101828] sm:text-6xl lg:text-[4rem]"
-            >
-              India&apos;s{" "}
-              <span className="relative inline-block">
-                Award-Winning
-              </span>{" "}
-              Software
-              <br />
-              Development
-              <br />
-              Company
-            </motion.h1>
+        {/* LEFT CONTENT */}
+        <div className="relative z-10">
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-[#475467] sm:text-lg"
-            >
-              Web and mobile software for brands and creators, and for
-              enterprise, government and industry. Our in-house team designs,
-              builds and modernises your platform.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6"
-            >
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-7 py-4 text-sm font-bold text-white shadow-[0_16px_36px_-16px_rgb(37_99_235/0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#101828]"
-              >
-                Book a free consultation
-
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-
-              <p className="text-sm leading-snug text-[#64748B]">
-                Free 45-minute discovery call
-                <br />
-                Video or in person in Agra
-              </p>
-            </motion.div>
-          </div>
-
-          {/* RIGHT SIDE — LAYERED IMAGE COLLAGE */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#008C95]/20 bg-white px-4 py-2 shadow-sm"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#008C95]" />
+            <span className="text-xs font-bold tracking-wider text-[#006B73]">
+              YOUR TECHNOLOGY PARTNER
+            </span>
+            <Sparkles size={14} className="text-[#008C95]" />
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="font-display max-w-2xl text-5xl leading-[1.05] font-black tracking-[-0.055em] text-[#10243A] sm:text-6xl lg:text-[68px]"
+          >
+            We Build Digital
+            <span className="block text-gradient">
+              Experiences
+            </span>
+            That Move
+            <span className="font-accent font-normal italic text-[#008C95]">
+              {" "}Businesses.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative mx-auto w-full max-w-[560px] lg:max-w-none"
+            className="mt-6 max-w-xl text-base leading-8 text-[#64748B] sm:text-lg"
           >
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            We combine strategy, creative design and powerful
+            technology to build websites, applications and
+            digital solutions that help businesses grow.
+          </motion.p>
 
-              {/* LEFT COLUMN */}
-              <div className="flex flex-col gap-3 pt-8 sm:gap-4 sm:pt-12">
-
-                <PhotoCard
-                  images={[
-                    "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=640&q=70",
-                  ]}
-                  alt="Software development team"
-                  badge="Web platform"
-                  title="Education & courses"
-                  caption="Sell what you know, under your own brand."
-                  preload
-                  className="-rotate-1"
-                />
-
-                <DarkCard
-                  kicker="Founders & teams"
-                  title="Your knowledge. Your business."
-                  rows={[
-                    { label: "MVPs", value: "Built in" },
-                    { label: "Delivery", value: "Weekly" },
-                  ]}
-                  footer="You own the code and data"
-                  className="-mt-6 ml-3 z-10 rotate-1 sm:-mt-8"
-                />
-              </div>
-
-              {/* RIGHT COLUMN */}
-              <div className="flex flex-col gap-3 sm:gap-4">
-
-                <DarkCard
-                  kicker="Enterprise systems"
-                  title="One platform. No silos."
-                  rows={[
-                    { label: "Workflows", value: "Automated" },
-                    { label: "Data & payments", value: "Secured" },
-                    { label: "Uptime", value: "99.99%" },
-                  ]}
-                  footer="Built for scale and compliance"
-                  className="mr-3 rotate-1"
-                />
-
-                <PhotoCard
-                  images={[
-                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=640&q=70",
-                    "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&q=70",
-                  ]}
-                  alt="Business analytics dashboard"
-                  badge="Cloud platform"
-                  title="Healthcare"
-                  caption="Billing your finance team can reconcile."
-                  className="-mt-6 -rotate-1 sm:-mt-8"
-                />
-              </div>
-            </div>
-
-            {/* Carousel dots */}
-            <div
-              aria-hidden="true"
-              className="mt-8 flex items-center justify-center gap-2"
+          {/* Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#008C95] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-[#008C95]/20 transition hover:-translate-y-1 hover:bg-[#006B73]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#101828]/20" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#101828]/20" />
-              <span className="h-1.5 w-6 rounded-full bg-[#101828]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-[#101828]/20" />
-            </div>
+              Start a Project
+              <ArrowUpRight
+                size={18}
+                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+            </a>
+
+            <a
+              href="#services"
+              className="inline-flex items-center gap-2 rounded-full border border-[#DCE9ED] bg-white px-7 py-4 text-sm font-bold text-[#10243A] transition hover:border-[#008C95] hover:text-[#008C95]"
+            >
+              Explore Services
+              <ArrowUpRight size={17} />
+            </a>
           </motion.div>
+
+          {/* Trust points */}
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
+            {["Creative Strategy", "Modern Technology", "Growth Focused"].map(
+              (item) => (
+                <div key={item} className="flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#008C95]" />
+                  <span className="text-xs font-semibold text-[#64748B]">
+                    {item}
+                  </span>
+                </div>
+              )
+            )}
+          </div>
         </div>
+
+        {/* RIGHT FLOATING SERVICE CARDS */}
+        <div className="relative mx-auto h-[490px] w-full max-w-[540px]">
+
+          {/* Center glow */}
+          <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#80D6D0]/30 blur-[80px]" />
+
+          {/* Center circle */}
+          <div className="absolute left-1/2 top-1/2 flex h-48 w-48 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[#008C95]/15 bg-white/80 shadow-[0_20px_80px_rgba(0,140,149,0.12)] backdrop-blur-xl">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#006B73] to-[#16B8B0] text-white shadow-lg">
+              <Sparkles size={30} />
+            </div>
+            <p className="mt-3 font-display text-lg font-black text-[#10243A]">
+              VisionClicks
+            </p>
+            <p className="text-[10px] font-semibold tracking-widest text-[#008C95]">
+              DIGITAL INNOVATION
+            </p>
+          </div>
+
+          {/* Floating cards */}
+          {services.map((service) => {
+            const Icon = service.icon;
+
+            return (
+              <motion.div
+                key={service.title}
+                animate={{ y: [0, -12, 0] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: service.delay,
+                }}
+                className={`absolute ${service.className} z-10 w-[220px] rounded-2xl border border-white/80 bg-white/90 p-4 shadow-[0_15px_45px_rgba(16,36,58,0.10)] backdrop-blur-xl transition hover:shadow-xl sm:w-[235px]`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5F7F5] text-[#008C95]">
+                    <Icon size={23} />
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-bold text-[#10243A]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1 text-[10px] text-[#64748B]">
+                      {service.desc}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+
+          {/* Bottom small badge */}
+          <div className="absolute bottom-[-12px] left-1/2 -translate-x-1/2 rounded-full border border-[#DCE9ED] bg-white px-5 py-2 shadow-md">
+            <p className="text-xs font-bold text-[#008C95]">
+              Ideas into Innovation ✦
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
   );

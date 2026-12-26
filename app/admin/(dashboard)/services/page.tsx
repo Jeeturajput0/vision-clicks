@@ -175,7 +175,7 @@ export default function AdminServicesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#2563EB] uppercase">
+        <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[#256CC5] uppercase">
           Dashboard
         </p>
         <h1 className="mt-1 font-display text-3xl font-bold text-[#101828]">
@@ -187,41 +187,41 @@ export default function AdminServicesPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#DCE8FF] bg-white p-5">
+        <div className="rounded-2xl border border-[#D7EEF2] bg-white p-5">
           <p className="text-xs font-bold text-[#64748B]">Total services</p>
           <p className="mt-2 text-3xl font-black text-[#101828]">
             {services.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#DCE8FF] bg-white p-5">
+        <div className="rounded-2xl border border-[#D7EEF2] bg-white p-5">
           <p className="text-xs font-bold text-[#64748B]">Categories</p>
           <p className="mt-2 text-3xl font-black text-[#101828]">
             {categories.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#DCE8FF] bg-white p-5">
+        <div className="rounded-2xl border border-[#D7EEF2] bg-white p-5">
           <p className="text-xs font-bold text-[#64748B]">Public pages</p>
-          <p className="mt-2 text-3xl font-black text-[#2563EB]">
+          <p className="mt-2 text-3xl font-black text-[#256CC5]">
             {services.length}
           </p>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[24px] border border-[#DCE8FF] bg-white">
-        <div className="flex flex-col gap-3 border-b border-[#DCE8FF] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="overflow-hidden rounded-[24px] border border-[#D7EEF2] bg-white">
+        <div className="flex flex-col gap-3 border-b border-[#D7EEF2] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="relative w-full sm:max-w-md">
             <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#98A2B3]" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search services"
-              className="w-full rounded-xl border border-[#DCE8FF] py-3 pr-4 pl-10 text-sm outline-none focus:border-[#2563EB]"
+              className="w-full rounded-xl border border-[#D7EEF2] py-3 pr-4 pl-10 text-sm outline-none focus:border-[#256CC5]"
             />
           </div>
           <button
             type="button"
             onClick={openNewService}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white hover:bg-[#101828]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#256CC5] px-5 py-3 text-sm font-bold text-white hover:bg-[#101828]"
           >
             <Plus className="h-4 w-4" />
             Add service
@@ -229,7 +229,7 @@ export default function AdminServicesPage() {
         </div>
 
         {notice && (
-          <div className="mx-4 mt-4 flex items-center gap-2 rounded-xl border border-[#C7DBFF] bg-[#EFF5FF] px-4 py-3 text-sm font-bold text-[#2563EB] sm:mx-5">
+          <div className="mx-4 mt-4 flex items-center gap-2 rounded-xl border border-[#BCDFE4] bg-[#EEF8F9] px-4 py-3 text-sm font-bold text-[#256CC5] sm:mx-5">
             <Check className="h-4 w-4" />
             {notice}
           </div>
@@ -237,10 +237,10 @@ export default function AdminServicesPage() {
 
         {loading ? (
           <div className="grid place-items-center px-5 py-16">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#DCE8FF] border-t-[#2563EB]" />
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#D7EEF2] border-t-[#256CC5]" />
           </div>
         ) : (
-          <div className="divide-y divide-[#EDF2FA]">
+          <div className="divide-y divide-[#EEF8F9]">
             {filteredServices.map((service) => (
               <div
                 key={service.slug}
@@ -251,7 +251,7 @@ export default function AdminServicesPage() {
                     <h2 className="font-bold text-[#101828]">
                       {service.title}
                     </h2>
-                    <span className="rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[10px] font-bold text-[#2563EB]">
+                    <span className="rounded-full bg-[#EEF8F9] px-2.5 py-1 text-[10px] font-bold text-[#256CC5]">
                       {service.category}
                     </span>
                   </div>
@@ -263,14 +263,14 @@ export default function AdminServicesPage() {
                   <Link
                     href={`/services/${service.slug}`}
                     target="_blank"
-                    className="rounded-xl border border-[#DCE8FF] px-3.5 py-2 text-xs font-bold text-[#475467] hover:bg-[#F5F8FF]"
+                    className="rounded-xl border border-[#D7EEF2] px-3.5 py-2 text-xs font-bold text-[#475467] hover:bg-[#F4F9F9]"
                   >
                     Preview
                   </Link>
                   <button
                     type="button"
                     onClick={() => openEdit(service)}
-                    className="grid h-9 w-9 place-items-center rounded-xl border border-[#DCE8FF] text-[#475467] hover:border-[#93B4FF] hover:text-[#2563EB]"
+                    className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#475467] hover:border-[#89C5CE] hover:text-[#256CC5]"
                     aria-label={`Edit ${service.title}`}
                   >
                     <Pencil className="h-4 w-4" />
@@ -298,9 +298,9 @@ export default function AdminServicesPage() {
       {selected && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-[#101828]/50 p-4 backdrop-blur-sm">
           <div className="max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-[24px] bg-white shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DCE8FF] bg-white px-5 py-4 sm:px-6">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#D7EEF2] bg-white px-5 py-4 sm:px-6">
               <div>
-                <p className="text-xs font-bold text-[#2563EB]">
+                <p className="text-xs font-bold text-[#256CC5]">
                   {originalSlug ? "Edit service" : "New service"}
                 </p>
                 <h2 className="mt-1 text-lg font-black text-[#101828]">
@@ -310,7 +310,7 @@ export default function AdminServicesPage() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="grid h-9 w-9 place-items-center rounded-xl border border-[#DCE8FF] text-[#64748B]"
+                className="grid h-9 w-9 place-items-center rounded-xl border border-[#D7EEF2] text-[#64748B]"
                 aria-label="Close editor"
               >
                 <X className="h-4 w-4" />
@@ -331,7 +331,7 @@ export default function AdminServicesPage() {
                         : slugify(event.target.value),
                     })
                   }
-                  className="mt-2 w-full rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm font-normal outline-none focus:border-[#2563EB]"
+                  className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5]"
                 />
               </label>
               <label className="text-sm font-bold text-[#344054]">
@@ -345,7 +345,7 @@ export default function AdminServicesPage() {
                     })
                   }
                   disabled={Boolean(originalSlug)}
-                  className="mt-2 w-full rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm font-normal outline-none focus:border-[#2563EB] disabled:bg-[#F5F8FF]"
+                  className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5] disabled:bg-[#F4F9F9]"
                 />
               </label>
               <label className="text-sm font-bold text-[#344054] sm:col-span-2">
@@ -356,7 +356,7 @@ export default function AdminServicesPage() {
                     setSelected({ ...selected, category: event.target.value })
                   }
                   list="service-categories"
-                  className="mt-2 w-full rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm font-normal outline-none focus:border-[#2563EB]"
+                  className="mt-2 w-full rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5]"
                 />
                 <datalist id="service-categories">
                   {categories.map((category) => (
@@ -375,7 +375,7 @@ export default function AdminServicesPage() {
                     })
                   }
                   rows={4}
-                  className="mt-2 w-full resize-y rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm leading-relaxed font-normal outline-none focus:border-[#2563EB]"
+                  className="mt-2 w-full resize-y rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm leading-relaxed font-normal outline-none focus:border-[#256CC5]"
                 />
               </label>
               <label className="text-sm font-bold text-[#344054]">
@@ -392,7 +392,7 @@ export default function AdminServicesPage() {
                     })
                   }
                   rows={6}
-                  className="w-full resize-y rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm font-normal outline-none focus:border-[#2563EB]"
+                  className="w-full resize-y rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5]"
                 />
               </label>
               <label className="text-sm font-bold text-[#344054]">
@@ -409,16 +409,16 @@ export default function AdminServicesPage() {
                     })
                   }
                   rows={6}
-                  className="w-full resize-y rounded-xl border border-[#DCE8FF] px-4 py-3 text-sm font-normal outline-none focus:border-[#2563EB]"
+                  className="w-full resize-y rounded-xl border border-[#D7EEF2] px-4 py-3 text-sm font-normal outline-none focus:border-[#256CC5]"
                 />
               </label>
             </div>
 
-            <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#DCE8FF] bg-white px-5 py-4 sm:px-6">
+            <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#D7EEF2] bg-white px-5 py-4 sm:px-6">
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-xl border border-[#DCE8FF] px-5 py-3 text-sm font-bold text-[#475467]"
+                className="rounded-xl border border-[#D7EEF2] px-5 py-3 text-sm font-bold text-[#475467]"
               >
                 Cancel
               </button>
@@ -431,7 +431,7 @@ export default function AdminServicesPage() {
                   !selected.category.trim() ||
                   !selected.description.trim()
                 }
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#256CC5] px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Check className="h-4 w-4" />
                 {saving ? "Saving..." : "Save service"}

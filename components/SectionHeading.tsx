@@ -11,7 +11,7 @@ type Props = {
   dark?: boolean;
 };
 
-// Section heading — mono eyebrow with lime dot + serif italic highlight
+// Section heading — mono eyebrow with teal dot + serif italic highlight
 export default function SectionHeading({
   eyebrow,
   title,
@@ -30,8 +30,8 @@ export default function SectionHeading({
       }
     >
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE8FF] bg-[#DCE8FF]/50 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[#475467] uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#D7EEF2] bg-[#D7EEF2]/50 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-[#475467] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#256CC5]" />
           {eyebrow}
         </span>
       )}

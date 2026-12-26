@@ -41,8 +41,8 @@ export default async function BlogPage() {
       <section className="bg-white py-10 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {blogs.length === 0 ? (
-            <div className="rounded-[28px] border border-dashed border-[#C7DBFF] bg-[#F5F8FF] px-6 py-16 text-center">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#2563EB] shadow-sm">
+            <div className="rounded-[28px] border border-dashed border-[#BCDFE4] bg-[#F4F9F9] px-6 py-16 text-center">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#256CC5] shadow-sm">
                 <Newspaper className="h-5 w-5" />
               </span>
               <h2 className="mt-5 font-display text-2xl font-bold text-[#101828]">
@@ -59,7 +59,7 @@ export default async function BlogPage() {
                 <Link
                   key={blog.slug}
                   href={`/blog/${blog.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[#DCE8FF] bg-white transition hover:-translate-y-1 hover:border-[#93B4FF] hover:shadow-soft"
+                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[#D7EEF2] bg-white transition hover:-translate-y-1 hover:border-[#89C5CE] hover:shadow-soft"
                 >
                   {blog.coverImage ? (
                     <img
@@ -68,24 +68,24 @@ export default async function BlogPage() {
                       className="h-52 w-full object-cover"
                     />
                   ) : (
-                    <div className="grid h-52 w-full place-items-center bg-gradient-to-br from-[#DCE8FF] to-[#F5F8FF] text-[#2563EB]">
+                    <div className="grid h-52 w-full place-items-center bg-gradient-to-br from-[#D7EEF2] to-[#F4F9F9] text-[#256CC5]">
                       <Newspaper className="h-8 w-8" />
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#64748B]">
-                      <span className="rounded-full bg-[#EFF5FF] px-2.5 py-1 text-[#2563EB]">
+                      <span className="rounded-full bg-[#EEF8F9] px-2.5 py-1 text-[#256CC5]">
                         {blog.category}
                       </span>
                       <span>{formatDate(blog.publishedAt)}</span>
                     </div>
-                    <h2 className="mt-4 font-display text-xl font-bold tracking-tight text-[#101828] group-hover:text-[#2563EB]">
+                    <h2 className="mt-4 font-display text-xl font-bold tracking-tight text-[#101828] group-hover:text-[#256CC5]">
                       {blog.title}
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-[#64748B]">
                       {blog.excerpt}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#2563EB]">
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#256CC5]">
                       Read article
                       <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>

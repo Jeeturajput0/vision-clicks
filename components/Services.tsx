@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -101,8 +100,8 @@ function ServiceCard({
         "group relative flex h-[520px] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-b shadow-[0_24px_70px_-32px_rgba(3,10,26,0.9)] transition-all duration-500",
         palette,
         open
-          ? "border-[#7c9eff]/70"
-          : "hover:-translate-y-2 hover:border-[#86a7ff]/50"
+          ? "border-[#89C5CE]/70"
+          : "hover:-translate-y-2 hover:border-[#89C5CE]/50",
       )}
     >
       <button
@@ -135,7 +134,6 @@ function ServiceCard({
 
         {/* REAL SERVICE IMAGE */}
         <div className="relative z-[1] mx-5 mt-16 h-[300px] shrink-0 overflow-hidden rounded-[18px] border border-white/15 bg-[#09182f] shadow-[0_22px_50px_rgba(0,0,0,0.38)]">
-
           <Image
             src={serviceImage}
             alt={service.title}
@@ -167,9 +165,7 @@ function ServiceCard({
           </h3>
 
           <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-            <span className="text-xs text-white/70">
-              View service
-            </span>
+            <span className="text-xs text-white/70">View service</span>
 
             <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 text-white transition-transform duration-300 group-hover:translate-x-1">
               {open ? (
@@ -193,7 +189,7 @@ function ServiceCard({
               duration: 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute inset-x-0 bottom-0 z-20 max-h-[78%] overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#f4f7fb] p-6 text-[#101828]"
+            className="absolute inset-x-0 bottom-0 z-20 max-h-[78%] overflow-y-auto rounded-t-[24px] border-t border-white/15 bg-[#F4F9F9] p-6 text-[#101828]"
           >
             <div className="flex items-start justify-between gap-4">
               <p className="text-sm leading-relaxed text-[#64748B]">
@@ -216,21 +212,21 @@ function ServiceCard({
                   key={deliverable}
                   className="flex items-start gap-2 text-[13px] font-medium text-[#475467]"
                 >
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#256CC5]" />
                   {deliverable}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#DCE8FF] pt-4">
+            <div className="mt-5 flex items-center justify-between border-t border-[#D7EEF2] pt-4">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B]">
-                <Clock className="h-3.5 w-3.5 text-[#2563EB]" />
+                <Clock className="h-3.5 w-3.5 text-[#256CC5]" />
                 {service.timeline}
               </span>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-[13px] font-bold text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#256CC5] px-4 py-2.5 text-[13px] font-bold text-white"
               >
                 Get quote
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -251,12 +247,12 @@ function CustomBuildCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="noise relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl bg-[#2563EB] p-7 text-white"
+      className="noise relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-3xl bg-[#256CC5] p-7 text-white"
     >
       <div aria-hidden="true" className="absolute inset-0">
         <div className="bg-dots-light absolute inset-0 opacity-40" />
         <div className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-black/10 blur-[80px]" />
-        <div className="absolute -right-8 -bottom-16 h-56 w-56 rounded-full bg-[#DCE8FF] blur-[80px]" />
+        <div className="absolute -right-8 -bottom-16 h-56 w-56 rounded-full bg-[#D7EEF2] blur-[80px]" />
       </div>
 
       <div className="relative">
@@ -266,20 +262,18 @@ function CustomBuildCard() {
 
         <h3 className="font-display mt-4 text-xl font-bold">
           Need something{" "}
-          <span className="font-accent font-normal text-white">
-            custom?
-          </span>
+          <span className="font-accent font-normal text-white">custom?</span>
         </h3>
 
         <p className="mt-2 text-sm leading-relaxed text-white/75">
-          Tell us about your idea. We will scope, design and deliver a
-          solution tailored to your business in weeks, not months.
+          Tell us about your idea. We will scope, design and deliver a solution
+          tailored to your business in weeks, not months.
         </p>
       </div>
 
       <Link
         href="/contact"
-        className="relative mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#2563EB] transition hover:bg-[#101828] hover:text-white"
+        className="relative mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#256CC5] transition hover:bg-[#101828] hover:text-white"
       >
         Get free consultation
         <ArrowUpRight className="h-4 w-4" />
@@ -307,12 +301,9 @@ export default function Services({
   const baseItems = showAll ? allServices : services;
 
   const visibleServices =
-    typeof limit === "number"
-      ? baseItems.slice(0, limit)
-      : baseItems;
+    typeof limit === "number" ? baseItems.slice(0, limit) : baseItems;
 
-  const isStickyHorizontal =
-    typeof limit === "number" && !showAll;
+  const isStickyHorizontal = typeof limit === "number" && !showAll;
 
   // Scroll-controlled horizontal cards
   useEffect(() => {
@@ -326,7 +317,7 @@ export default function Services({
 
     const desktopQuery = window.matchMedia("(min-width: 768px)");
     const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
 
     let frame = 0;
@@ -343,21 +334,15 @@ export default function Services({
 
       const scrollableDistance = Math.max(
         section.offsetHeight - window.innerHeight,
-        1
+        1,
       );
 
       const progress = Math.min(
         1,
-        Math.max(
-          0,
-          (window.scrollY - sectionTop) / scrollableDistance
-        )
+        Math.max(0, (window.scrollY - sectionTop) / scrollableDistance),
       );
 
-      const distance = Math.max(
-        track.scrollWidth - viewport.clientWidth,
-        0
-      );
+      const distance = Math.max(track.scrollWidth - viewport.clientWidth, 0);
 
       track.style.transform = `translate3d(${-distance * progress}px, 0, 0)`;
     };
@@ -400,14 +385,14 @@ export default function Services({
         "scroll-mt-8",
         isStickyHorizontal
           ? "relative py-5 md:h-[260vh] md:py-0"
-          : "py-5 sm:py-5"
+          : "py-5 sm:py-5",
       )}
     >
       <div
         className={cn(
-          "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8",
+          "mx-auto max-w-7xl px-4 sm:px-6 lg:px-1",
           isStickyHorizontal &&
-            "md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden"
+            "md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden",
         )}
       >
         {/* Section heading */}
@@ -429,10 +414,7 @@ export default function Services({
                 className="flex w-max items-stretch gap-5 will-change-transform"
               >
                 {visibleServices.map((service, index) => (
-                  <div
-                    key={service.title}
-                    className="w-[340px] shrink-0"
-                  >
+                  <div key={service.title} className="w-[340px] shrink-0">
                     <ServiceCard
                       service={service}
                       index={index}
@@ -481,10 +463,9 @@ export default function Services({
           <div className="mt-10 flex justify-center">
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2 rounded-2xl bg-[#2563EB] px-7 py-3.5 text-sm font-bold text-white shadow-[0_18px_40px_-18px_rgba(37,99,235,0.35)] transition hover:bg-[#101828]"
+              className="group inline-flex items-center gap-2 rounded-2xl bg-[#256CC5] px-7 py-3.5 text-sm font-bold text-white shadow-[0_18px_40px_-18px_rgba(37,99,235,0.35)] transition hover:bg-[#101828]"
             >
               View all {allServices.length} services
-
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -493,4 +474,3 @@ export default function Services({
     </section>
   );
 }
-  

@@ -65,7 +65,7 @@ export default async function RootLayout({
       >
       <body
         suppressHydrationWarning
-        className="flex min-h-full flex-col bg-[#f5f8ff] font-sans text-[#101828] antialiased"
+        className="flex min-h-full flex-col bg-[#F4F9F9] font-sans text-[#101828] antialiased"
       >
         <Navbar services={services} />
         <main className="flex-1">{children}</main>

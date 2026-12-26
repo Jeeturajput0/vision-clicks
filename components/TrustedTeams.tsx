@@ -35,9 +35,9 @@ export default function TrustedTeams({
               {group.map((logo, i) => (
                 <span
                   key={`${copy}-${logo}-${i}`}
-                  className="flex items-center gap-3 pr-8 whitespace-nowrap font-display text-lg font-bold text-[#344054] transition-colors duration-300 hover:text-[#2563EB] sm:pr-12"
+                  className="flex items-center gap-3 pr-8 whitespace-nowrap font-display text-lg font-bold text-[#344054] transition-colors duration-300 hover:text-[#256CC5] sm:pr-12"
                 >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#256CC5]" />
                   {logo}
                 </span>
               ))}

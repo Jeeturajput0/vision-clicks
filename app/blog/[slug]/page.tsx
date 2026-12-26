@@ -63,14 +63,14 @@ export default async function BlogDetailPage({ params }: Props) {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#2563EB] transition hover:text-[#101828]"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#256CC5] transition hover:text-[#101828]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to all blogs
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-[#64748B]">
-            <span className="rounded-full bg-[#EFF5FF] px-3 py-1 text-[#2563EB]">
+            <span className="rounded-full bg-[#EEF8F9] px-3 py-1 text-[#256CC5]">
               {blog.category}
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -87,7 +87,7 @@ export default async function BlogDetailPage({ params }: Props) {
             <img
               src={blog.coverImage}
               alt={blog.title}
-              className="mt-8 max-h-[480px] w-full rounded-[28px] border border-[#DCE8FF] object-cover"
+              className="mt-8 max-h-[480px] w-full rounded-[28px] border border-[#D7EEF2] object-cover"
             />
           )}
 

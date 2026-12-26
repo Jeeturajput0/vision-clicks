@@ -30,20 +30,20 @@ export default function FAQ({
           />
         )}
         {items.length === 0 ? (
-          <div className="rounded-[1.75rem] border border-dashed border-[#C7DBFF] bg-[#F5F8FF] px-6 py-14 text-center text-sm text-[#64748B]">
+          <div className="rounded-[1.75rem] border border-dashed border-[#BCDFE4] bg-[#F4F9F9] px-6 py-14 text-center text-sm text-[#64748B]">
             No FAQs published yet. Please check back soon.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#DCE8FF] bg-white shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
+          <div className="overflow-hidden rounded-[1.75rem] border border-[#D7EEF2] bg-white shadow-[0_14px_36px_-24px_rgb(0_0_0/0.8)]">
             {items.map((f, i) => {
               const isOpen = open === i;
               return (
-                <div key={`${i}-${f.question}`} className={cn(i > 0 && "border-t border-[#DCE8FF]")}>
+                <div key={`${i}-${f.question}`} className={cn(i > 0 && "border-t border-[#D7EEF2]")}>
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-[#F5F8FF] sm:px-8"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition hover:bg-[#F4F9F9] sm:px-8"
                   >
                     <span className="font-display text-[15px] font-bold text-[#101828] sm:text-base">
                       {f.question}
@@ -51,7 +51,7 @@ export default function FAQ({
                     <span
                       className={cn(
                         "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300",
-                        isOpen ? "rotate-45 bg-[#2563EB] text-white" : "bg-[#DCE8FF]/60 text-[#64748B]"
+                        isOpen ? "rotate-45 bg-[#256CC5] text-white" : "bg-[#D7EEF2]/60 text-[#64748B]"
                       )}
                     >
                       <Plus className="h-4 w-4" />
@@ -79,7 +79,7 @@ export default function FAQ({
         )}
         <p className="mt-6 text-center text-sm text-[#64748B]">
           Still curious?{" "}
-          <Link href="/contact" className="inline-flex items-center gap-1 font-bold text-[#2563EB] hover:text-[#101828]">
+          <Link href="/contact" className="inline-flex items-center gap-1 font-bold text-[#256CC5] hover:text-[#101828]">
             <MessageCircle className="h-4 w-4" /> Ask us anything
           </Link>
         </p>
