@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
 
@@ -42,11 +45,16 @@ const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Blogs", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 // Light footer with lime accents + giant wordmark
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     <footer className="noise relative overflow-hidden border-t border-[#DCE8FF] bg-white text-[#64748B]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">

@@ -1,98 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const serviceCategories = [
-  {
-    title: "Software Development",
-    items: [
-      "Custom Software Development",
-      "Enterprise Software Solutions",
-      "ERP Development",
-      "CRM Development",
-      "SaaS Application Development",
-    ],
-  },
-  {
-    title: "Web Development",
-    items: [
-      "Website Design & Development",
-      "Web Application Development",
-      "E-commerce Development",
-      "API Development & Integration",
-      "Website Maintenance & Support",
-    ],
-  },
-  {
-    title: "Mobile App Development",
-    items: [
-      "Android App Development",
-      "iOS App Development",
-      "Cross-Platform App Development",
-    ],
-  },
-  {
-    title: "UI/UX & Creative Design",
-    items: [
-      "UI/UX Design",
-      "Website UI Design",
-      "Mobile App UI Design",
-      "Graphic Design & Branding",
-    ],
-  },
-  {
-    title: "AI & Automation",
-    items: [
-      "AI & Machine Learning",
-      "AI Chatbot Development",
-      "Business Process Automation",
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    items: [
-      "Cloud Computing",
-      "Cloud Migration",
-      "DevOps Services",
-      "Database Management",
-    ],
-  },
-  {
-    title: "IT Consulting & Security",
-    items: [
-      "IT Consulting",
-      "IT Infrastructure Management",
-      "Cybersecurity",
-      "Software Testing & QA",
-    ],
-  },
-  {
-    title: "Digital Marketing",
-    items: [
-      "Search Engine Optimization (SEO)",
-      "Social Media Marketing",
-      "Google Ads & PPC",
-      "Data Analytics & Business Intelligence",
-    ],
-  },
-];
+import type { ServiceDetail } from "@/data/service-details";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Blogs", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
 // Clean white floating pill navbar with ink active state
-export default function Navbar() {
+export default function Navbar({ services }: { services: ServiceDetail[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -100,6 +28,16 @@ export default function Navbar() {
     null
   );
   const pathname = usePathname();
+  const serviceCategories = useMemo(() => {
+    return Array.from(new Set(services.map((service) => service.category))).map(
+      (title) => ({
+        title,
+        items: services
+          .filter((service) => service.category === title)
+          .map((service) => service.title),
+      })
+    );
+  }, [services]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -114,6 +52,8 @@ export default function Navbar() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -196,7 +136,7 @@ export default function Navbar() {
                               {category.items.map((item) => (
                                 <li key={item}>
                                   <Link
-                                    href="/services#services"
+                                    href={`/services/${services.find((service) => service.title === item)?.slug ?? "custom-software-development"}`}
                                     className="block text-[11px] leading-snug text-[#64748B] transition-colors hover:text-[#2563EB]"
                                   >
                                     {item}
@@ -234,7 +174,7 @@ export default function Navbar() {
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href="/services#services"
-              className="rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-[#64748B] transition hover:text-[#101828]"
+              className="hidden rounded-full px-4 py-2.5 text-[13.5px] font-semibold text-[#64748B] transition hover:text-[#101828] xl:inline-flex"
             >
               Our work
             </Link>
@@ -358,7 +298,7 @@ export default function Navbar() {
                                           {category.items.map((item) => (
                                             <li key={item}>
                                               <Link
-                                                href="/services#services"
+                                                href={`/services/${services.find((service) => service.title === item)?.slug ?? "custom-software-development"}`}
                                                 onClick={() => setOpen(false)}
                                                 className="block py-2 pl-4 text-[11px] leading-snug text-[#64748B] hover:text-[#2563EB]"
                                               >

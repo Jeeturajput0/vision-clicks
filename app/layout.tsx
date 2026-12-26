@@ -3,6 +3,10 @@ import { Inter, Space_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { getAllServiceDetails } from "@/lib/service-store";
+import { connection } from "next/server";
+
+export const instant = false;
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,11 +48,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
+  const services = await getAllServiceDetails();
+
   return (
       <html
         lang="en"
@@ -60,7 +67,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="flex min-h-full flex-col bg-[#f5f8ff] font-sans text-[#101828] antialiased"
       >
-        <Navbar />
+        <Navbar services={services} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

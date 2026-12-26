@@ -1,0 +1,546 @@
+[
+  {
+    "slug": "custom-software-development",
+    "category": "Software Development",
+    "title": "Custom Software Development",
+    "description": "Purpose-built software designed around your workflows, users and long-term growth.",
+    "highlights": [
+      "Discovery & architecture",
+      "Scalable development",
+      "Testing & deployment"
+    ],
+    "deliverables": [
+      "Technical planning",
+      "Custom web application",
+      "API integrations",
+      "Documentation & handover"
+    ]
+  },
+  {
+    "slug": "enterprise-software-solutions",
+    "category": "Software Development",
+    "title": "Enterprise Software Solutions",
+    "description": "Secure, scalable enterprise systems that connect teams, data and operations.",
+    "highlights": [
+      "Enterprise architecture",
+      "Role-based workflows",
+      "System integration"
+    ],
+    "deliverables": [
+      "System assessment",
+      "Enterprise platform",
+      "Security controls",
+      "Team training"
+    ]
+  },
+  {
+    "slug": "erp-development",
+    "category": "Software Development",
+    "title": "ERP Development",
+    "description": "Centralised ERP platforms for finance, inventory, operations and reporting.",
+    "highlights": [
+      "Unified operations",
+      "Real-time reporting",
+      "Custom modules"
+    ],
+    "deliverables": [
+      "ERP requirements",
+      "Module development",
+      "Data migration",
+      "Admin dashboard"
+    ]
+  },
+  {
+    "slug": "crm-development",
+    "category": "Software Development",
+    "title": "CRM Development",
+    "description": "Custom CRM software that helps your team manage leads, customers and pipelines.",
+    "highlights": [
+      "Sales automation",
+      "Customer insights",
+      "Team productivity"
+    ],
+    "deliverables": [
+      "CRM workflow design",
+      "Lead & pipeline modules",
+      "Integrations",
+      "Analytics reports"
+    ]
+  },
+  {
+    "slug": "saas-application-development",
+    "category": "Software Development",
+    "title": "SaaS Application Development",
+    "description": "Production-ready SaaS products from MVP validation through launch and scale.",
+    "highlights": [
+      "Multi-tenant architecture",
+      "Subscription billing",
+      "Cloud-ready builds"
+    ],
+    "deliverables": [
+      "MVP design",
+      "SaaS platform",
+      "Payments & subscriptions",
+      "Analytics & monitoring"
+    ]
+  },
+  {
+    "slug": "website-design-development",
+    "category": "Web Development",
+    "title": "Website Design & Development",
+    "description": "Fast, accessible and conversion-focused websites with a premium visual identity.",
+    "highlights": [
+      "Responsive design",
+      "SEO foundations",
+      "Performance optimisation"
+    ],
+    "deliverables": [
+      "Website strategy",
+      "Custom UI design",
+      "CMS integration",
+      "Launch support"
+    ]
+  },
+  {
+    "slug": "web-application-development",
+    "category": "Web Development",
+    "title": "Web Application Development",
+    "description": "Modern web applications engineered for dependable performance and easy growth.",
+    "highlights": [
+      "Modern frameworks",
+      "Secure authentication",
+      "API-first architecture"
+    ],
+    "deliverables": [
+      "Application planning",
+      "Frontend & backend",
+      "Database setup",
+      "Testing & deployment"
+    ]
+  },
+  {
+    "slug": "ecommerce-development",
+    "category": "Web Development",
+    "title": "E-commerce Development",
+    "description": "High-converting online stores with smooth checkout, inventory and order workflows.",
+    "highlights": [
+      "Conversion-led UX",
+      "Secure payments",
+      "Inventory management"
+    ],
+    "deliverables": [
+      "Storefront design",
+      "Product & cart system",
+      "Payment integration",
+      "Analytics setup"
+    ]
+  },
+  {
+    "slug": "api-development-integration",
+    "category": "Web Development",
+    "title": "API Development & Integration",
+    "description": "Reliable APIs and integrations that connect applications, services and data.",
+    "highlights": [
+      "REST & GraphQL APIs",
+      "Third-party integrations",
+      "Secure access"
+    ],
+    "deliverables": [
+      "API specification",
+      "API development",
+      "Integration testing",
+      "Developer documentation"
+    ]
+  },
+  {
+    "slug": "website-maintenance-support",
+    "category": "Web Development",
+    "title": "Website Maintenance & Support",
+    "description": "Proactive website care covering updates, monitoring, backups and improvements.",
+    "highlights": [
+      "Continuous monitoring",
+      "Security updates",
+      "Content support"
+    ],
+    "deliverables": [
+      "Maintenance plan",
+      "Update management",
+      "Backup & recovery",
+      "Performance reporting"
+    ]
+  },
+  {
+    "slug": "android-app-development",
+    "category": "Mobile App Development",
+    "title": "Android App Development",
+    "description": "High-quality Android apps built for usability, performance and Play Store success.",
+    "highlights": [
+      "Native-quality UI",
+      "Device optimisation",
+      "Play Store launch"
+    ],
+    "deliverables": [
+      "App UX & UI",
+      "Android development",
+      "API & backend",
+      "Store submission"
+    ]
+  },
+  {
+    "slug": "ios-app-development",
+    "category": "Mobile App Development",
+    "title": "iOS App Development",
+    "description": "Refined iOS applications for iPhone and iPad, focused on quality and reliability.",
+    "highlights": [
+      "Apple-native experience",
+      "Secure data handling",
+      "App Store launch"
+    ],
+    "deliverables": [
+      "iOS UX & UI",
+      "App development",
+      "Backend integration",
+      "App Store submission"
+    ]
+  },
+  {
+    "slug": "cross-platform-app-development",
+    "category": "Mobile App Development",
+    "title": "Cross-Platform App Development",
+    "description": "One shared codebase for consistent iOS and Android experiences with faster delivery.",
+    "highlights": [
+      "Shared codebase",
+      "Native performance",
+      "Cost-efficient launches"
+    ],
+    "deliverables": [
+      "Cross-platform UI",
+      "App development",
+      "Push notifications",
+      "Store release support"
+    ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "category": "UI/UX & Creative Design",
+    "title": "UI/UX Design",
+    "description": "Research-backed product experiences that feel clear, useful and easy to use.",
+    "highlights": [
+      "User research",
+      "Journey mapping",
+      "Usability validation"
+    ],
+    "deliverables": [
+      "User flows",
+      "Wireframes",
+      "Interactive prototypes",
+      "Usability recommendations"
+    ]
+  },
+  {
+    "slug": "website-ui-design",
+    "category": "UI/UX & Creative Design",
+    "title": "Website UI Design",
+    "description": "Distinctive website interfaces with polished layouts, components and interactions.",
+    "highlights": [
+      "Visual direction",
+      "Responsive layouts",
+      "Reusable components"
+    ],
+    "deliverables": [
+      "Wireframes",
+      "Responsive UI screens",
+      "Design system",
+      "Developer handoff"
+    ]
+  },
+  {
+    "slug": "mobile-app-ui-design",
+    "category": "UI/UX & Creative Design",
+    "title": "Mobile App UI Design",
+    "description": "Intuitive mobile interfaces designed for both iPhone and Android conventions.",
+    "highlights": [
+      "Mobile-first UX",
+      "Accessible interactions",
+      "Prototype testing"
+    ],
+    "deliverables": [
+      "App journeys",
+      "High-fidelity screens",
+      "Interactive prototype",
+      "Design specifications"
+    ]
+  },
+  {
+    "slug": "graphic-design-branding",
+    "category": "UI/UX & Creative Design",
+    "title": "Graphic Design & Branding",
+    "description": "A cohesive brand identity that communicates your business clearly everywhere.",
+    "highlights": [
+      "Brand strategy",
+      "Visual identity",
+      "Marketing collateral"
+    ],
+    "deliverables": [
+      "Logo & identity",
+      "Brand guidelines",
+      "Social creatives",
+      "Marketing assets"
+    ]
+  },
+  {
+    "slug": "ai-machine-learning",
+    "category": "AI & Automation",
+    "title": "AI & Machine Learning",
+    "description": "Practical AI solutions that turn data and repetitive work into intelligent actions.",
+    "highlights": [
+      "Custom models",
+      "Data intelligence",
+      "Responsible automation"
+    ],
+    "deliverables": [
+      "AI use-case planning",
+      "Model development",
+      "Application integration",
+      "Monitoring & training"
+    ]
+  },
+  {
+    "slug": "ai-chatbot-development",
+    "category": "AI & Automation",
+    "title": "AI Chatbot Development",
+    "description": "Conversational AI assistants for support, sales, onboarding and internal teams.",
+    "highlights": [
+      "Natural conversations",
+      "Knowledge integration",
+      "Human handoff"
+    ],
+    "deliverables": [
+      "Conversation design",
+      "Chatbot training",
+      "Channel integration",
+      "Analytics dashboard"
+    ]
+  },
+  {
+    "slug": "business-process-automation",
+    "category": "AI & Automation",
+    "title": "Business Process Automation",
+    "description": "Automated workflows that reduce manual work, errors and operational delays.",
+    "highlights": [
+      "Workflow analysis",
+      "Tool integration",
+      "Reliable approvals"
+    ],
+    "deliverables": [
+      "Process mapping",
+      "Automated workflows",
+      "System integrations",
+      "Team documentation"
+    ]
+  },
+  {
+    "slug": "cloud-computing",
+    "category": "Cloud & DevOps",
+    "title": "Cloud Computing",
+    "description": "Secure cloud environments designed for resilience, performance and cost control.",
+    "highlights": [
+      "Cloud architecture",
+      "Scalable infrastructure",
+      "Cost optimisation"
+    ],
+    "deliverables": [
+      "Cloud assessment",
+      "Infrastructure setup",
+      "Security configuration",
+      "Monitoring"
+    ]
+  },
+  {
+    "slug": "cloud-migration",
+    "category": "Cloud & DevOps",
+    "title": "Cloud Migration",
+    "description": "Low-risk migration of applications and data to a modern cloud platform.",
+    "highlights": [
+      "Migration planning",
+      "Data continuity",
+      "Post-migration support"
+    ],
+    "deliverables": [
+      "Migration roadmap",
+      "Infrastructure migration",
+      "Data transfer",
+      "Validation & optimisation"
+    ]
+  },
+  {
+    "slug": "devops-services",
+    "category": "Cloud & DevOps",
+    "title": "DevOps Services",
+    "description": "CI/CD, infrastructure automation and monitoring for faster dependable releases.",
+    "highlights": [
+      "Automated deployment",
+      "Infrastructure as code",
+      "Release monitoring"
+    ],
+    "deliverables": [
+      "DevOps assessment",
+      "CI/CD pipelines",
+      "Environment automation",
+      "Monitoring setup"
+    ]
+  },
+  {
+    "slug": "database-management",
+    "category": "Cloud & DevOps",
+    "title": "Database Management",
+    "description": "Reliable database operations covering performance, security and availability.",
+    "highlights": [
+      "Performance tuning",
+      "Backup strategy",
+      "Data security"
+    ],
+    "deliverables": [
+      "Database audit",
+      "Performance optimisation",
+      "Backup setup",
+      "Ongoing maintenance"
+    ]
+  },
+  {
+    "slug": "it-consulting",
+    "category": "IT Consulting & Security",
+    "title": "IT Consulting",
+    "description": "Clear technology guidance that aligns your systems, roadmap and business goals.",
+    "highlights": [
+      "Technology strategy",
+      "Architecture review",
+      "Delivery planning"
+    ],
+    "deliverables": [
+      "Consultation workshops",
+      "Technology roadmap",
+      "Cost & risk assessment",
+      "Implementation plan"
+    ]
+  },
+  {
+    "slug": "it-infrastructure-management",
+    "category": "IT Consulting & Security",
+    "title": "IT Infrastructure Management",
+    "description": "End-to-end management of devices, networks, servers and cloud infrastructure.",
+    "highlights": [
+      "Infrastructure monitoring",
+      "Preventive maintenance",
+      "Support operations"
+    ],
+    "deliverables": [
+      "Infrastructure audit",
+      "Monitoring setup",
+      "Maintenance plan",
+      "Incident support"
+    ]
+  },
+  {
+    "slug": "cybersecurity",
+    "category": "IT Consulting & Security",
+    "title": "Cybersecurity",
+    "description": "Practical security measures that protect applications, infrastructure and customer data.",
+    "highlights": [
+      "Security assessment",
+      "Risk reduction",
+      "Secure operations"
+    ],
+    "deliverables": [
+      "Security review",
+      "Vulnerability remediation",
+      "Access controls",
+      "Security recommendations"
+    ]
+  },
+  {
+    "slug": "software-testing-qa",
+    "category": "IT Consulting & Security",
+    "title": "Software Testing & QA",
+    "description": "Structured testing that improves quality, performance and release confidence.",
+    "highlights": [
+      "Manual & automated QA",
+      "Regression coverage",
+      "Performance validation"
+    ],
+    "deliverables": [
+      "Test strategy",
+      "Functional test cases",
+      "Automated tests",
+      "Release reports"
+    ]
+  },
+  {
+    "slug": "search-engine-optimization",
+    "category": "Digital Marketing",
+    "title": "Search Engine Optimization (SEO)",
+    "description": "Sustainable SEO strategies that increase visibility, traffic and qualified leads.",
+    "highlights": [
+      "Technical SEO",
+      "Content strategy",
+      "Local & organic growth"
+    ],
+    "deliverables": [
+      "SEO audit",
+      "On-page optimisation",
+      "Technical fixes",
+      "Monthly progress reports"
+    ]
+  },
+  {
+    "slug": "social-media-marketing",
+    "category": "Digital Marketing",
+    "title": "Social Media Marketing",
+    "description": "Consistent social campaigns that grow community engagement and brand awareness.",
+    "highlights": [
+      "Channel strategy",
+      "Content planning",
+      "Audience engagement"
+    ],
+    "deliverables": [
+      "Social media strategy",
+      "Content calendar",
+      "Creative production",
+      "Campaign reporting"
+    ]
+  },
+  {
+    "slug": "google-ads-ppc",
+    "category": "Digital Marketing",
+    "title": "Google Ads & PPC",
+    "description": "Measurable paid search campaigns designed to generate leads and maximise ROI.",
+    "highlights": [
+      "Search campaigns",
+      "Conversion tracking",
+      "Budget optimisation"
+    ],
+    "deliverables": [
+      "Campaign setup",
+      "Ad creative",
+      "Audience targeting",
+      "Performance optimisation"
+    ]
+  },
+  {
+    "slug": "data-analytics-business-intelligence",
+    "category": "Digital Marketing",
+    "title": "Data Analytics & Business Intelligence",
+    "description": "Business dashboards and analytics that turn operational data into clear decisions.",
+    "highlights": [
+      "Data modelling",
+      "Interactive dashboards",
+      "Decision metrics"
+    ],
+    "deliverables": [
+      "Analytics plan",
+      "Data pipeline",
+      "BI dashboards",
+      "KPI reporting"
+    ]
+  }
+]
