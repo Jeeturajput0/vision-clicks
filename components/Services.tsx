@@ -438,7 +438,7 @@ export default function Services({
             {/* Primary Button */}
             <Link
               href="/services"
-              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3478F6] px-9 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-[0_8px_25px_rgba(37,99,235,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)]"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#006B73] to-[#008C95] px-9 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-[0_8px_25px_rgba(0,140,149,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(0,140,149,0.35)]"
             >
               View Full Service Scope
               <ArrowRight
@@ -450,7 +450,7 @@ export default function Services({
             {/* Secondary Button */}
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-[#D1D5DB] bg-white px-9 py-4 text-sm font-bold uppercase tracking-wide text-[#10243A] transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB] hover:text-[#2563EB] hover:shadow-lg"
+              className="inline-flex items-center justify-center rounded-full border border-[#D7EEF2] bg-white px-9 py-4 text-sm font-bold uppercase tracking-wide text-[#10243A] transition-all duration-300 hover:-translate-y-1 hover:border-[#008C95] hover:text-[#006B73] hover:shadow-lg"
             >
               Request Project Proposal
             </Link>

@@ -65,7 +65,7 @@ export default function FAQ({
           <div className="mb-12 text-center">          
             <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-[#10243A] sm:text-4xl lg:text-5xl">
               Everything You Need
-              <span className="block text-[#008C95]">
+              <span className="block">
                 To Know.
               </span>
             </h2>

@@ -38,7 +38,7 @@ const steps = [
 // How we work — sticky-feel timeline with connecting line
 export default function Process() {
   return (
-    <section aria-label="Our process" className="relative py-16 sm:py-10">
+    <section aria-label="Our process" className="relative pt-4 pb-16 sm:pt-3 sm:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="From idea to launch in"

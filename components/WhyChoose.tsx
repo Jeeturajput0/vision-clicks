@@ -34,7 +34,7 @@ const items = [
 // Why Choose — clean paper cards with ink icons
 export default function WhyChoose() {
   return (
-    <section aria-label="Why choose Vision Clicks" className="relative scroll-mt-28 py-16 sm:py-5">
+    <section aria-label="Why choose Vision Clicks" className="relative scroll-mt-10 py-16 sm:py-5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           
