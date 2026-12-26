@@ -56,6 +56,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         highlight=""
         description={service.description}
         crumb={service.title}
+        illustration="service"
       />
 
       <section className="bg-white py-10 sm:py-16">

@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import Link from "next/link";
-import { connection } from "next/server";
+import { Suspense } from "react";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -22,13 +22,16 @@ const logos = [
 ];
 
 // Home page — clean paper narrative, ink + FAQ-inspired teal accents
-export default async function Home() {
-  await connection();
-  const [faqs, blogPosts] = await Promise.all([
+async function HomeFaq() {
+  const [faqs] = await Promise.all([
     getAllFaqs(),
     getPublishedBlogPosts(),
   ]);
 
+  return <FAQ items={faqs} />;
+}
+
+export default function Home() {
   return (
     <>
       <Link
@@ -56,7 +59,9 @@ export default async function Home() {
       {/* <Engagement /> */}
       <Testimonials />
       {/* <LatestBlogs blogs={blogPosts.slice(0, 2)} /> */}
-      <FAQ items={faqs} />
+      <Suspense fallback={null}>
+        <HomeFaq />
+      </Suspense>
 
       <CTA/>
       

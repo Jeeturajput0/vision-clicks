@@ -21,6 +21,7 @@ export default function OurWorkPage() {
         crumb="Our Work"
         compact
         trail={false}
+        illustration="work"
       />
       <Work />
       <StackingBlogCards />

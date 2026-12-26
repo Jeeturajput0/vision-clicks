@@ -53,6 +53,7 @@ export default async function BlogDetailPage({ params }: Props) {
         highlight=""
         description={blog.excerpt}
         crumb="Blog"
+        illustration="article"
       />
 
       <section className="bg-white py-10 sm:py-16">

@@ -25,6 +25,7 @@ export default async function FAQPage() {
         highlight="Questions"
         description="Everything you need to know about working with Vision Clicks — from pricing and timelines to ownership and ongoing support."
         crumb="FAQ"
+        illustration="faq"
       />
       <FAQ items={faqs} showHeading={false} />
       <CTA />

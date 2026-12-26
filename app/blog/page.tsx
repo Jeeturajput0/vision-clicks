@@ -38,7 +38,7 @@ export default async function BlogPage() {
         crumb="Blog"
         compact
         trail={false}
-        techIllustration
+        illustration="insights"
       />
 
       <section className="bg-white py-10 sm:py-10">

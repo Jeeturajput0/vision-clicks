@@ -28,6 +28,7 @@ export default async function ServicesPage() {
         crumb="Services"
         compact
         trail={false}
+        illustration="services"
       />
       <ServicesExplorer services={serviceDetails} />
       <Technologies />

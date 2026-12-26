@@ -45,6 +45,7 @@ export default function ContactPage() {
         crumb="Contact"
         compact
         trail={false}
+        illustration="contact"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -81,8 +82,17 @@ export default function ContactPage() {
 
         {/* Form + side panel */}
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[1.5fr_1fr]">
-          <ContactForm />     
-         </div>
+          <ContactForm />
+          <div className="overflow-hidden rounded-3xl border border-[#D7EEF2] bg-white p-2 shadow-[0_24px_60px_-30px_rgba(16,36,58,.45)]">
+            <iframe
+              title="AI Scholars location on Google Maps"
+              src="https://www.google.com/maps?q=27.2126355%2C77.9859785&z=15&output=embed"
+              loading="lazy"
+              allowFullScreen
+              className="h-72 w-full rounded-2xl sm:h-96 lg:h-[36rem]"
+            />
+          </div>
+        </div>
       </section>
 
       <CTA />

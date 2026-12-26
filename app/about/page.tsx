@@ -23,6 +23,7 @@ export default function AboutPage() {
         description="We are a team of passionate developers, designers, and innovators dedicated to creating software solutions that transform businesses and drive success."
         crumb="About"
         trail={false}
+        illustration="about"
       />
       <Stats />
       <About />
